@@ -16,7 +16,7 @@ const studies = await getCaseStudies(locale);
 <SitePage
   locale={locale}
   path="case-studies/"
-  title={`${copy.cases} | CiteVra`}
+  title={copy.casePage.title}
   description={copy.casePage.description}
   noindex={studies.length === 0}
 >

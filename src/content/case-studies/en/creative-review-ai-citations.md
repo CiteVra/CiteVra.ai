@@ -1,6 +1,6 @@
 ---
 title: 'Where should a design review tool publish to show up in AI answers?'
-description: 'A walkthrough of how a small software team could use CiteVra to trace citations, publish a useful community post, and pitch an industry article.'
+description: 'An illustrative GEO case on tracing AI citations, using CiteVra to arrange community posts and media pitches, and checking whether AI cites them.'
 pubDate: 2026-11-29
 client: 'A design review software team'
 industry: 'Design collaboration software'

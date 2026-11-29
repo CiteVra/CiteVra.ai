@@ -11,11 +11,11 @@ export const homeLocales = {
 
 export const homeCopy = {
   en: {
-    title: 'CiteVra | GEO & AEO for AI Visibility and Citation Tracking',
+    title: 'CiteVra | AI Visibility and GEO Platform',
     description:
-      'Monitor AI visibility and trace citation sources with CiteVra’s GEO and AEO tools. Automate drafting and arrange community posts and media submissions.',
+      'Track AI visibility and citation sources. CiteVra automates drafting and arranges community posts and media outreach to help your brand get cited.',
     socialDescription:
-      'Track your brand’s AI visibility and citations. CiteVra drafts and arranges community posts and handles media outreach and submissions. Publication timing varies by channel.',
+      'CiteVra shows how visible your brand is in AI answers and which sources they cite. It drafts content, arranges community posts, and pitches industry media to help your brand get cited. Publication timing varies by channel.',
     slogan: 'The AI visibility and GEO platform to help your brands win in',
     home: 'CiteVra home',
     nav: 'Main navigation',
@@ -124,11 +124,11 @@ export const homeCopy = {
     },
   },
   zh: {
-    title: 'CiteVra｜GEO 与 AEO｜AI 可见度监测与引用追踪',
+    title: 'CiteVra｜AI 可见度与 GEO 平台',
     description:
-      '用 CiteVra 做 GEO 和 AEO，监测品牌在 AI 搜索中的可见度，追踪回答引用的来源。CiteVra 自动写帖并安排社区发布，也能代你写稿、联系行业媒体并投稿。',
+      '监测品牌在 AI 搜索中的可见度，追踪回答引用的来源。CiteVra 自动写稿、安排社区发帖，也能代你联系行业媒体并投稿，帮助品牌争取更多 AI 引用。',
     socialDescription:
-      '看看 AI 回答有没有提到你的品牌，又引用了哪些来源。CiteVra 自动写帖并安排社区发布，也能代写稿件、联系媒体并投稿。上线时间取决于接单进度和渠道审核。',
+      'AI 回答提到了你的品牌吗？CiteVra 帮你监测可见度、追踪引用来源，再从相关社区和媒体入手，自动写稿、安排发帖或投稿，争取被 AI 引用。上线时间取决于接单进度和渠道审核。',
     slogan: '用 CiteVra 提升品牌在 AI 回答里的可见度，覆盖',
     home: 'CiteVra 首页',
     nav: '主导航',

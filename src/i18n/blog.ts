@@ -4,7 +4,7 @@ export const blogCopy = {
   en: {
     title: 'CiteVra Blog',
     description:
-      'Guides and insights on AI visibility, citation research, and generative engine optimization.',
+      'Practical GEO guides on tracking brand visibility in AI answers, tracing citations, and identifying which sources to reach out to.',
     home: 'Home',
     nav: 'Blog',
     breadcrumb: 'Breadcrumb',
@@ -19,7 +19,8 @@ export const blogCopy = {
   },
   zh: {
     title: 'CiteVra 博客',
-    description: '聊聊品牌如何出现在 AI 回答里，分享引用来源分析、GEO 优化的方法和实践。',
+    description:
+      'CiteVra 的 GEO 实践指南。了解怎样监测品牌在 AI 回答里的可见度、追踪引用来源，再判断哪些社区和媒体值得联系。',
     home: '首页',
     nav: '博客',
     breadcrumb: '当前位置',

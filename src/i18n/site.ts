@@ -8,11 +8,11 @@ export const siteCopy = {
     featuresDescription:
       'Track AI visibility, trace citations, and automate community posting and media outreach.',
     pricingDescription: 'See the latest pricing information.',
-    casesDescription: 'Explore how brands use CiteVra.',
+    casesDescription: 'Explore GEO workflows in practice.',
     aboutPage: {
       title: 'About CiteVra',
       description:
-        'Meet the team behind CiteVra and learn what we’re building for brands in AI search.',
+        'Meet the team building CiteVra, a GEO platform that helps brands track AI visibility and citations and find new opportunities to be cited.',
       sections: [
         {
           title: 'Our Team',
@@ -20,7 +20,7 @@ export const siteCopy = {
         },
         {
           title: 'Our Mission',
-          body: 'Help brands understand how AI answers describe them, see which sources shape those answers, and act on what they learn.',
+          body: 'Help brands see how AI answers describe them and which sources they cite, then use those findings to guide community posts and media outreach.',
         },
         {
           title: 'Our Vision',
@@ -31,7 +31,8 @@ export const siteCopy = {
     contactPage: {
       title: 'Contact CiteVra',
       heading: 'Let’s talk about AI visibility',
-      description: 'Get in touch with CiteVra about GEO, product questions, or working together.',
+      description:
+        'Contact CiteVra with questions about GEO, AI visibility monitoring, citation tracking, or working together.',
       intro:
         'Tell us which brand you’re working on, where you want to improve visibility, or what you’d like to know about CiteVra.',
       formHeading: 'Send us a message',
@@ -49,8 +50,9 @@ export const siteCopy = {
       },
     },
     casePage: {
+      title: 'GEO Case Studies | CiteVra',
       description:
-        'Examples of how teams can use CiteVra to trace AI citations and decide what to publish.',
+        'See how teams can track AI visibility and citations, then use CiteVra to arrange community posts and pitch media for a chance to be cited.',
       empty: 'No case studies have been published yet.',
       example: 'Illustrative case',
       disclosure: 'This is a hypothetical scenario. It uses no customer data or measured results.',
@@ -64,10 +66,11 @@ export const siteCopy = {
     rss: 'RSS 订阅',
     featuresDescription: '监测品牌可见度、追踪引用，自动安排社区发帖和媒体投稿。',
     pricingDescription: '查看最新定价信息。',
-    casesDescription: '了解品牌如何使用 CiteVra。',
+    casesDescription: '用案例了解 GEO 怎么做。',
     aboutPage: {
       title: '关于 CiteVra',
-      description: '了解 CiteVra 的团队，以及我们希望为品牌解决的问题。',
+      description:
+        '了解 CiteVra 团队为什么做 GEO 平台，以及我们怎样帮品牌监测 AI 可见度、追踪引用来源，找到更多被引用的机会。',
       sections: [
         {
           title: '团队',
@@ -75,7 +78,7 @@ export const siteCopy = {
         },
         {
           title: '使命',
-          body: '帮助品牌看清 AI 是怎么介绍自己的、参考了哪些来源，并把这些发现用到下一步的内容工作中。',
+          body: '帮品牌看清 AI 怎么介绍自己、引用了哪些来源，再根据这些线索判断去哪些社区发帖、向哪些媒体投稿。',
         },
         {
           title: '愿景',
@@ -86,7 +89,8 @@ export const siteCopy = {
     contactPage: {
       title: '联系 CiteVra',
       heading: '聊聊你的品牌在 AI 搜索中的表现',
-      description: '欢迎就 GEO、产品使用或合作事宜联系 CiteVra。',
+      description:
+        '想了解 GEO 怎么做、如何监测品牌在 AI 回答里的可见度和引用，或有合作想法？欢迎联系 CiteVra。',
       intro: '可以和我们说说你负责的品牌、想改善的 AI 搜索场景，或者你对 CiteVra 有哪些疑问。',
       formHeading: '给我们留言',
       unavailable: '联系表单暂未开放。',
@@ -103,7 +107,9 @@ export const siteCopy = {
       },
     },
     casePage: {
-      description: '看看团队怎样借助 CiteVra 查清 AI 引用的来源，找到可以发帖或投稿的渠道。',
+      title: 'GEO 案例｜CiteVra',
+      description:
+        '从案例看品牌怎样监测 AI 可见度、追踪引用来源，再由 CiteVra 安排社区发帖和媒体投稿，争取被 AI 引用。',
       empty: '案例暂未发布。',
       example: '演示案例',
       disclosure: '本文为假设场景，未使用真实客户数据或实测结果。',

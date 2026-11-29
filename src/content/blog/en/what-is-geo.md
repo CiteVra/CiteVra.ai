@@ -1,6 +1,6 @@
 ---
 title: 'What Is GEO? How Brands Can Show Up in AI Answers'
-description: 'Learn what generative engine optimization means and how to track brand mentions, investigate citations, and improve the sources behind AI answers.'
+description: 'Learn what GEO is, how to track brand visibility in AI answers, and how to use citation research to decide what to update or where to pitch.'
 pubDate: 2026-11-29
 tags: ['GEO', 'AI Search']
 ---

@@ -4,13 +4,15 @@
 >
 > CiteVra 提供 AI 可见度监测和生成式引擎优化（GEO），帮助品牌了解 AI 回答中的提及和引用。
 
-CiteVra tracks brand visibility and identifies the sources AI engines cite. It automatically drafts and arranges community posts, or writes articles, contacts relevant publications, and submits the articles on the user’s behalf. Publication timing depends on request handling and the channel’s review process.
+CiteVra tracks brand visibility and identifies the sources AI engines cite. It automatically drafts and arranges community posts, or writes articles, contacts relevant publications, and submits the articles on the user’s behalf. The goal is to give AI engines more relevant sources to consider, improving the chances that they mention or cite the brand. Publication timing depends on request handling and the channel’s review process.
 
 Supported platforms include ChatGPT, Gemini, Claude, Perplexity, Exa, Brave, Parallel, Google AI Overviews, Google AI Mode, DeepSeek, and Qwen.
 
 ## English
 
 - [CiteVra Blog](https://citevra.ai/blog/)
+  - [What is GEO?](https://citevra.ai/blog/what-is-geo/)
+- [GEO Case Studies](https://citevra.ai/case-studies/)
 - [Product overview](https://citevra.ai/#platform)
   - [Automated community posting and media outreach](https://citevra.ai/#outreach)
 - [Interactive citation explorer](https://citevra.ai/#preview)
@@ -18,9 +20,11 @@ Supported platforms include ChatGPT, Gemini, Claude, Perplexity, Exa, Brave, Par
 
 ## 简体中文
 
-用 CiteVra 可以查看品牌有没有出现在 AI 回答里，找出 AI 常引用的来源。选好渠道后，CiteVra 会自动写好帖子并安排在社区发布，也能代你写稿、联系行业媒体并投稿。上线时间取决于接单进度和渠道审核。
+用 CiteVra 可以查看品牌有没有出现在 AI 回答里，找出 AI 常引用的来源。选好渠道后，CiteVra 会自动写好帖子并安排在社区发布，也能代你写稿、联系行业媒体并投稿。这样做是为了让 AI 有更多相关资料可参考，增加品牌被提及或引用的机会。上线时间取决于接单进度和渠道审核。
 
 - [CiteVra 博客](https://citevra.ai/zh/blog/)
+  - [什么是 GEO？](https://citevra.ai/zh/blog/what-is-geo/)
+- [GEO 案例](https://citevra.ai/zh/case-studies/)
 - [产品功能](https://citevra.ai/zh/#platform)
   - [自动安排社区发帖与媒体投稿](https://citevra.ai/zh/#outreach)
 - [查看引用分析演示](https://citevra.ai/zh/#preview)
