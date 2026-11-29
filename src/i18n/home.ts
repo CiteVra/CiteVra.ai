@@ -11,9 +11,11 @@ export const homeLocales = {
 
 export const homeCopy = {
   en: {
-    title: 'CiteVra | AI Visibility & Generative Engine Optimization',
+    title: 'CiteVra | GEO & AEO for AI Visibility and Citation Tracking',
     description:
-      'The AI visibility and GEO platform to track brand mentions, discover cited sources, and publish content where it can make a difference.',
+      'Monitor AI visibility and trace citation sources with CiteVra’s GEO and AEO tools. Automate drafting and arrange community posts and media submissions.',
+    socialDescription:
+      'Track your brand’s AI visibility and citations. CiteVra drafts and arranges community posts and handles media outreach and submissions. Publication timing varies by channel.',
     slogan: 'The AI visibility and GEO platform to help your brands win in',
     home: 'CiteVra home',
     nav: 'Main navigation',
@@ -122,9 +124,11 @@ export const homeCopy = {
     },
   },
   zh: {
-    title: 'CiteVra｜AI 可见度监测与 GEO 优化平台',
+    title: 'CiteVra｜GEO 与 AEO｜AI 可见度监测与引用追踪',
     description:
-      '用 CiteVra 追踪品牌在 AI 回答里的提及、推荐和引用，找出值得发帖或投稿的社区和媒体。',
+      '用 CiteVra 做 GEO 和 AEO，监测品牌在 AI 搜索中的可见度，追踪回答引用的来源。CiteVra 自动写帖并安排社区发布，也能代你写稿、联系行业媒体并投稿。',
+    socialDescription:
+      '看看 AI 回答有没有提到你的品牌，又引用了哪些来源。CiteVra 自动写帖并安排社区发布，也能代写稿件、联系媒体并投稿。上线时间取决于接单进度和渠道审核。',
     slogan: '用 CiteVra 提升品牌在 AI 回答里的可见度，覆盖',
     home: 'CiteVra 首页',
     nav: '主导航',
