@@ -57,6 +57,7 @@ const caseStudies = defineCollection({
         })
         .optional(),
       tags: z.array(z.string()).default([]),
+      illustrative: z.boolean().default(false),
       draft: z.boolean().default(false),
     }),
 });

@@ -2,30 +2,77 @@
 import Brand from './Brand.astro';
 import { homeCopy, homeLocales, type HomeLocale } from '../../i18n/home';
 import { blogCopy } from '../../i18n/blog';
+import { siteCopy } from '../../i18n/site';
+
 interface Props {
   locale: HomeLocale;
-  homePage?: boolean;
 }
 
-const { locale, homePage = false } = Astro.props;
+const { locale } = Astro.props;
 const copy = homeCopy[locale];
-const language = homeLocales[locale];
-const homeHref = homePage ? '' : language.href;
-const navLinks = [
-  { href: `${homeHref}#platform`, label: copy.product },
-  { href: `${homeHref}#faq`, label: copy.faq },
-  { href: blogCopy[locale].href, label: blogCopy[locale].nav },
+const labels = siteCopy[locale];
+const { href } = homeLocales[locale];
+const blog = blogCopy[locale];
+
+const columns = [
+  {
+    title: copy.product,
+    links: [
+      { href: `${href}#platform`, label: copy.platform },
+      { href: `${href}pricing/`, label: copy.pricing },
+      { href: `${href}case-studies/`, label: labels.cases },
+    ],
+  },
+  {
+    title: copy.resources,
+    links: [
+      { href: blog.href, label: blog.nav },
+      { href: `${href}rss.xml`, label: labels.rss },
+      { href: `${href}#faq`, label: copy.faq },
+    ],
+  },
+  {
+    title: labels.company,
+    links: [
+      { href: `${href}about/`, label: labels.about },
+      { href: `${href}contact/`, label: labels.contact },
+    ],
+  },
 ];
 ---
 
 <footer class="site-footer">
-  <div class="home-shell footer-inner">
-    <Brand href={language.href} label={copy.home} />
-    <p>{copy.footer}</p>
-    <nav aria-label={copy.footerNav}>
-      {navLinks.map(({ href, label }) => (
-        <a href={href}>{label}</a>
-      ))}
-    </nav>
+  <div class="home-shell py-12 md:py-16">
+    <div class="grid gap-8 md:grid-cols-4">
+      <div>
+        <Brand href={href} label={copy.home} />
+        <p class="mt-3 max-w-xs text-sm leading-relaxed text-[var(--home-muted)]">{copy.footer}</p>
+      </div>
+      <nav
+        aria-label={copy.footerNav}
+        class="grid grid-cols-2 gap-8 min-[480px]:grid-cols-3 md:col-span-3"
+      >
+        {columns.map(({ title, links }) => (
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--home-ink)]">{title}</h2>
+            <ul class="mt-2">
+              {links.map(({ href, label }) => (
+                <li>
+                  <a
+                    class="inline-flex min-h-11 items-center text-sm text-[var(--home-muted)] hover:text-[var(--home-ink)] hover:underline"
+                    href={href}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <div class="mt-8 border-t border-[var(--home-line)] pt-6 text-sm text-[var(--home-muted)]">
+      <p>&copy; {new Date().getFullYear()} CiteVra</p>
+    </div>
   </div>
 </footer>

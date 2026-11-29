@@ -10,12 +10,6 @@ interface Props {
 const { links, groups } = Astro.props;
 ---
 
-{links.map(({ href, title }) => (
-  <a class="nav-direct-link" href={href}>
-    {title}
-  </a>
-))}
-
 {groups.map(({ label, links }) => (
   <details class="nav-group">
     <summary>
@@ -62,4 +56,14 @@ const { links, groups } = Astro.props;
       ))}
     </ul>
   </details>
+))}
+
+{links.map(({ href, title }) => (
+  <a
+    class="nav-direct-link"
+    href={href}
+    aria-current={href === Astro.url.pathname ? 'page' : undefined}
+  >
+    {title}
+  </a>
 ))}

@@ -1,0 +1,71 @@
+---
+import SitePage from '../../layouts/SitePage.astro';
+import ContactForm from './ContactForm.astro';
+import JsonLd from '../seo/JsonLd.astro';
+import type { HomeLocale } from '../../i18n/home';
+import { siteCopy } from '../../i18n/site';
+
+interface Props {
+  locale: HomeLocale;
+}
+
+const { locale } = Astro.props;
+const copy = siteCopy[locale].contactPage;
+const siteUrl = Astro.site ?? new URL('https://citevra.ai/');
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL?.trim();
+---
+
+<SitePage locale={locale} path="contact/" title={copy.title} description={copy.description}>
+  <JsonLd
+    slot="head"
+    type="Organization"
+    data={{
+      name: 'CiteVra',
+      url: siteUrl.href,
+      logo: new URL('/favicon.svg', siteUrl).href,
+      ...(email && {
+        contactPoint: {
+          '@type': 'ContactPoint',
+          email,
+          contactType: 'customer service',
+          availableLanguage: ['English', 'Chinese'],
+        },
+      }),
+    }}
+  />
+
+  <div class="mx-auto max-w-7xl px-6 py-20 md:py-32">
+    <div class="grid gap-16 lg:grid-cols-2 lg:gap-24">
+      <div>
+        <h1 class="font-display text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+          {copy.heading}
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-[var(--text-secondary)]">{copy.intro}</p>
+        {email && (
+          <dl class="mt-12 space-y-8">
+            <div>
+              <dt class="text-sm font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+                {copy.fields.email}
+              </dt>
+              <dd class="mt-2 text-lg text-[var(--text-secondary)]">
+                <a
+                  href={`mailto:${email}`}
+                  class="hover:text-[var(--color-primary-600)] hover:underline"
+                >
+                  {email}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        )}
+      </div>
+
+      <div class="rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-8 shadow-sm sm:p-10">
+        <h2 class="mb-8 font-display text-2xl font-bold text-[var(--text-primary)]">
+          {copy.formHeading}
+        </h2>
+        <ContactForm locale={locale} />
+      </div>
+    </div>
+  </div>
+</SitePage>

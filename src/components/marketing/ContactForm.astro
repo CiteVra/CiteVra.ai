@@ -5,80 +5,100 @@
  * Ready for Web3Forms or Formspree. Just add your access key.
  */
 
+import type { HomeLocale } from '../../i18n/home';
+import { siteCopy } from '../../i18n/site';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+interface Props {
+  locale?: HomeLocale;
+}
 
-// Example: Web3Forms access key
-const ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE';
+const { locale } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+const legacyLabels = {
+  firstName: t('contact.firstName'),
+  lastName: t('contact.lastName'),
+  email: t('contact.email'),
+  message: t('contact.message'),
+  submit: t('contact.submit'),
+};
+const copy = locale ? siteCopy[locale].contactPage : undefined;
+const labels = copy?.fields ?? legacyLabels;
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
 ---
 
-<form action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
-  <input type="hidden" name="access_key" value={ACCESS_KEY} />
-  <!-- Honey pot to prevent spam -->
-  <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+{!accessKey && (
+  <p class="mb-6 text-sm text-[var(--text-secondary)]">
+    {copy?.unavailable ?? 'El formulario de contacto no está disponible en este momento.'}
+  </p>
+)}
+<form action={accessKey ? 'https://api.web3forms.com/submit' : undefined} method="POST">
+  {accessKey && <input type="hidden" name="access_key" value={accessKey} />}
+  <fieldset disabled={!accessKey} class="space-y-6 disabled:opacity-60">
+    <!-- Honey pot to prevent spam -->
+    <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
 
-  <div class="grid gap-6 sm:grid-cols-2">
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div class="space-y-2">
+        <label for="first-name" class="block text-sm font-medium text-[var(--text-primary)]">
+          {labels.firstName}
+        </label>
+        <input
+          type="text"
+          name="first-name"
+          id="first-name"
+          autocomplete="given-name"
+          required
+          class="block w-full rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-primary)] focus:border-[var(--color-primary-500)] focus:ring-1 focus:ring-[var(--color-primary-500)] focus:outline-none transition-colors"
+        />
+      </div>
+      <div class="space-y-2">
+        <label for="last-name" class="block text-sm font-medium text-[var(--text-primary)]">
+          {labels.lastName}
+        </label>
+        <input
+          type="text"
+          name="last-name"
+          id="last-name"
+          autocomplete="family-name"
+          required
+          class="block w-full rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-primary)] focus:border-[var(--color-primary-500)] focus:ring-1 focus:ring-[var(--color-primary-500)] focus:outline-none transition-colors"
+        />
+      </div>
+    </div>
+
     <div class="space-y-2">
-      <label for="first-name" class="block text-sm font-medium text-[var(--text-primary)]">
-        {t('contact.firstName')}
+      <label for="email" class="block text-sm font-medium text-[var(--text-primary)]">
+        {labels.email}
       </label>
       <input
-        type="text"
-        name="first-name"
-        id="first-name"
-        autocomplete="given-name"
+        type="email"
+        name="email"
+        id="email"
+        autocomplete="email"
         required
         class="block w-full rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-primary)] focus:border-[var(--color-primary-500)] focus:ring-1 focus:ring-[var(--color-primary-500)] focus:outline-none transition-colors"
       />
     </div>
+
     <div class="space-y-2">
-      <label for="last-name" class="block text-sm font-medium text-[var(--text-primary)]">
-        {t('contact.lastName')}
+      <label for="message" class="block text-sm font-medium text-[var(--text-primary)]">
+        {labels.message}
       </label>
-      <input
-        type="text"
-        name="last-name"
-        id="last-name"
-        autocomplete="family-name"
+      <textarea
+        id="message"
+        name="message"
+        rows="5"
         required
         class="block w-full rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-primary)] focus:border-[var(--color-primary-500)] focus:ring-1 focus:ring-[var(--color-primary-500)] focus:outline-none transition-colors"
-      />
+      ></textarea>
     </div>
-  </div>
 
-  <div class="space-y-2">
-    <label for="email" class="block text-sm font-medium text-[var(--text-primary)]">
-      {t('contact.email')}
-    </label>
-    <input
-      type="email"
-      name="email"
-      id="email"
-      autocomplete="email"
-      required
-      class="block w-full rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-primary)] focus:border-[var(--color-primary-500)] focus:ring-1 focus:ring-[var(--color-primary-500)] focus:outline-none transition-colors"
-    />
-  </div>
-
-  <div class="space-y-2">
-    <label for="message" class="block text-sm font-medium text-[var(--text-primary)]">
-      {t('contact.message')}
-    </label>
-    <textarea
-      id="message"
-      name="message"
-      rows="5"
-      required
-      class="block w-full rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-primary)] focus:border-[var(--color-primary-500)] focus:ring-1 focus:ring-[var(--color-primary-500)] focus:outline-none transition-colors"
-    ></textarea>
-  </div>
-
-  <button
-    type="submit"
-    class="w-full rounded-lg bg-[var(--color-primary-600)] px-6 py-3.5 text-center font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[var(--color-primary-700)] hover:shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-600)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
-  >
-    {t('contact.submit')}
-  </button>
+    <button
+      type="submit"
+      class="w-full rounded-lg bg-[var(--color-primary-600)] px-6 py-3.5 text-center font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[var(--color-primary-700)] hover:shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-600)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+    >
+      {labels.submit}
+    </button>
+  </fieldset>
 </form>

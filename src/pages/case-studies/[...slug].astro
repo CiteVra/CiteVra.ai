@@ -1,20 +1,16 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import CaseStudy from '../../layouts/CaseStudy.astro';
+import { getCaseStudyPaths } from '../../lib/case-studies';
 
-export async function getStaticPaths() {
-  const caseStudies = await getCollection('case-studies');
-  const enStudies = caseStudies.filter((study) => study.id.startsWith('en/'));
-  return enStudies.map((caseStudy) => ({
-    params: { slug: caseStudy.id.replace('en/', '') },
-    props: { caseStudy },
-  }));
+export function getStaticPaths() {
+  return getCaseStudyPaths('en');
 }
 
 const { caseStudy } = Astro.props;
 const { Content } = await render(caseStudy);
 ---
 
-<CaseStudy caseStudy={caseStudy}>
+<CaseStudy caseStudy={caseStudy} locale="en">
   <Content />
 </CaseStudy>

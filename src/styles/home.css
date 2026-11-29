@@ -105,14 +105,12 @@ body:has(.citevra-home) {
   height: auto;
 }
 
-.header-inner nav,
-.footer-inner nav {
+.header-inner nav {
   display: flex;
   align-items: center;
   gap: 28px;
 }
-.header-inner nav a,
-.footer-inner nav a {
+.header-inner nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -120,8 +118,7 @@ body:has(.citevra-home) {
   font-weight: 550;
   color: var(--home-muted);
 }
-.header-inner nav a:hover,
-.footer-inner nav a:hover {
+.header-inner nav a:hover {
   color: var(--home-ink);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -753,19 +750,6 @@ a.source-action:hover {
 .site-footer {
   border-top: 1px solid var(--home-line);
 }
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  min-height: 91px;
-  padding-block: 15px;
-}
-.footer-inner p {
-  color: var(--home-muted);
-  font-size: 13px;
-}
-
 @media (max-width: 1100px) {
   .home-shell {
     width: calc(100% - 64px);
@@ -817,9 +801,6 @@ a.source-action:hover {
   }
   .step h3 {
     font-size: 20px;
-  }
-  .footer-inner {
-    flex-wrap: wrap;
   }
 }
 @media (max-width: 800px) {
@@ -940,15 +921,6 @@ a.source-action:hover {
   .closing {
     padding: 25px 20px;
     margin-bottom: 38px;
-  }
-  .footer-inner {
-    gap: 6px 18px;
-  }
-  .footer-inner p {
-    width: 100%;
-  }
-  .footer-inner nav {
-    gap: 18px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

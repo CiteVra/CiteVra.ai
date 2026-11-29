@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import CaseStudy from '../../../layouts/CaseStudy.astro';
+import { getCaseStudyPaths } from '../../../lib/case-studies';
+
+export function getStaticPaths() {
+  return getCaseStudyPaths('zh');
+}
+
+const { caseStudy } = Astro.props;
+const { Content } = await render(caseStudy);
+---
+
+<CaseStudy caseStudy={caseStudy} locale="zh">
+  <Content />
+</CaseStudy>

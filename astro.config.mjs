@@ -12,11 +12,11 @@ let outDir;
 
 function includeInSitemap(/** @type {string} */ page) {
   const { pathname } = new URL(page);
-  if (pathname === '/' || pathname === '/zh/') return true;
-  if (!/^\/(?:zh\/)?blog\//.test(pathname)) return false;
+  if (!/^\/(?:zh\/)?(?:(?:about|contact)\/|(?:blog|case-studies)\/.*)?$/.test(pathname))
+    return false;
 
   // Use each generated page's robots and canonical tags as the source of truth.
-  const file = new URL(`${pathname.slice(1).replace(/\/?$/, '/')}index.html`, outDir);
+  const file = new URL(`.${pathname.replace(/\/?$/, '/')}index.html`, outDir);
   if (!existsSync(file)) return false;
   const html = readFileSync(file, 'utf8');
   const head = html.slice(0, html.indexOf('</head>'));

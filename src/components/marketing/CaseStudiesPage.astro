@@ -1,0 +1,64 @@
+---
+import SitePage from '../../layouts/SitePage.astro';
+import type { HomeLocale } from '../../i18n/home';
+import { siteCopy } from '../../i18n/site';
+import { caseStudyPath, getCaseStudies } from '../../lib/case-studies';
+
+interface Props {
+  locale: HomeLocale;
+}
+
+const { locale } = Astro.props;
+const copy = siteCopy[locale];
+const studies = await getCaseStudies(locale);
+---
+
+<SitePage
+  locale={locale}
+  path="case-studies/"
+  title={`${copy.cases} | CiteVra`}
+  description={copy.casePage.description}
+  noindex={studies.length === 0}
+>
+  <div class="mx-auto max-w-7xl px-6 py-20 md:py-32">
+    <header class="mx-auto max-w-3xl text-center">
+      <h1 class="font-display text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
+        {copy.cases}
+      </h1>
+      <p class="mt-6 text-lg text-[var(--text-secondary)] md:text-xl">
+        {copy.casePage.description}
+      </p>
+    </header>
+    <div class="mx-auto mt-12 max-w-3xl">
+      {studies.length ? (
+        <ul class="grid gap-6">
+          {studies.map((study) => (
+            <li>
+              <a
+                href={caseStudyPath(locale, study)}
+                class="group block rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-6 hover:border-[var(--color-primary-500)] sm:p-8"
+              >
+                <p class="text-sm font-medium text-[var(--text-secondary)]">
+                  {study.data.illustrative && (
+                    <>
+                      {copy.casePage.example} <span aria-hidden="true">·</span>{' '}
+                    </>
+                  )}
+                  {study.data.industry}
+                </p>
+                <h2 class="mt-3 font-display text-xl font-bold text-[var(--text-primary)] group-hover:underline sm:text-2xl">
+                  {study.data.title}
+                </h2>
+                <p class="mt-3 text-[var(--text-secondary)]">{study.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="border-t border-[var(--border)] pt-8 text-center text-[var(--text-secondary)]">
+          {copy.casePage.empty}
+        </p>
+      )}
+    </div>
+  </div>
+</SitePage>

@@ -1,0 +1,32 @@
+---
+import SitePage from '../../layouts/SitePage.astro';
+import type { HomeLocale } from '../../i18n/home';
+import { siteCopy } from '../../i18n/site';
+
+interface Props {
+  locale: HomeLocale;
+}
+
+const { locale } = Astro.props;
+const copy = siteCopy[locale].aboutPage;
+---
+
+<SitePage locale={locale} path="about/" title={copy.title} description={copy.description}>
+  <div class="mx-auto max-w-4xl px-6 py-20 md:py-32">
+    <header class="mb-10 text-center md:mb-16">
+      <h1 class="font-display text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+        {copy.title}
+      </h1>
+      <p class="mt-6 text-lg text-[var(--text-secondary)]">{copy.description}</p>
+    </header>
+
+    <div class="prose prose-zinc prose-lg mx-auto dark:prose-invert">
+      {copy.sections.map(({ title, body }) => (
+        <>
+          <h2>{title}</h2>
+          <p>{body}</p>
+        </>
+      ))}
+    </div>
+  </div>
+</SitePage>

@@ -1,17 +1,24 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getEntry, type CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import SiteHeader from '../components/marketing/SiteHeader.astro';
+import SiteFooter from '../components/marketing/SiteFooter.astro';
+import { homeLocales, type HomeLocale } from '../i18n/home';
+import { siteCopy } from '../i18n/site';
+import { caseStudyPath } from '../lib/case-studies';
+import '../styles/home.css';
 import JsonLd from '../components/seo/JsonLd.astro';
 import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
 import { Image } from 'astro:assets';
 
 interface Props {
   caseStudy: CollectionEntry<'case-studies'>;
+  locale?: HomeLocale;
 }
 
-const { caseStudy } = Astro.props;
+const { caseStudy, locale } = Astro.props;
 const {
   title,
   description,
@@ -22,20 +29,45 @@ const {
   industry,
   results,
   testimonial,
-  tags,
+  illustrative,
 } = caseStudy.data;
 
 const siteUrl = Astro.site?.toString() ?? 'https://astro-seo-theme.vercel.app';
-const articleUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const articlePath = locale ? caseStudyPath(locale, caseStudy) : Astro.url.pathname;
+const articleUrl = new URL(articlePath, siteUrl).href;
+const language = locale ? homeLocales[locale] : undefined;
+const copy = locale ? siteCopy[locale] : undefined;
+const otherLocale = locale === 'en' ? 'zh' : 'en';
+const translation = locale
+  ? await getEntry('case-studies', `${otherLocale}/${caseStudy.id.slice(locale.length + 1)}`)
+  : undefined;
+const translationPath =
+  translation && !translation.data.draft ? caseStudyPath(otherLocale, translation) : undefined;
+const alternateLocales =
+  language && translationPath
+    ? [
+        { hreflang: language.hreflang, href: articlePath },
+        { hreflang: homeLocales[otherLocale].hreflang, href: translationPath },
+      ]
+    : [];
+const socialImage =
+  heroImage?.src ?? (locale === 'zh' ? '/citevra-social-zh.png' : '/citevra-social.png');
+const siteName = locale ? 'CiteVra' : 'Astro SEO Theme';
 
 // Keep SEO title within recommended 60 chars
-const pageTitle = title.length > 40 ? title : `${client}: ${title}`;
+const pageTitle = locale || title.length > 40 ? title : `${client}: ${title}`;
 ---
 
 <BaseLayout
   title={pageTitle}
   description={description}
-  image={heroImage?.src}
+  image={locale ? socialImage : heroImage?.src}
+  canonicalUrl={articleUrl}
+  siteName={siteName}
+  lang={language?.lang}
+  noindex={!locale}
+  localized={!locale}
+  alternateLocales={locale ? alternateLocales : undefined}
   ogType="article"
   appendSiteName={pageTitle.length + 18 <= 60}
 >
@@ -43,28 +75,38 @@ const pageTitle = title.length > 40 ? title : `${client}: ${title}`;
     <JsonLd
       type="BlogPosting"
       data={{
-        headline: `${client} Case Study: ${title}`,
+        headline: locale ? title : `${client} Case Study: ${title}`,
+        inLanguage: language?.lang,
         description: description,
         url: articleUrl,
         datePublished: pubDate.toISOString(),
         dateModified: updatedDate?.toISOString(),
-        image: heroImage ? new URL(heroImage.src, siteUrl).toString() : undefined,
-        author: { name: 'Astro SEO Theme' },
-        publisher: { name: 'Astro SEO Theme' },
+        image: locale || heroImage ? new URL(socialImage, siteUrl).href : undefined,
+        author: { name: siteName, type: locale ? 'Organization' : 'Person' },
+        publisher: { name: siteName },
       }}
     />
   </Fragment>
 
-  <Header slot="header" />
+  {locale ? (
+    <SiteHeader
+      slot="header"
+      locale={locale}
+      languageHref={translationPath ?? `${homeLocales[otherLocale].href}case-studies/`}
+    />
+  ) : (
+    <Header slot="header" />
+  )}
 
   <article class="mx-auto max-w-5xl px-6 py-12 md:py-20">
     <!-- Breadcrumbs -->
     <div class="mb-10 flex justify-center md:mb-16">
       <Breadcrumbs
+        label={locale === 'zh' ? '面包屑导航' : undefined}
         items={[
-          { label: 'Home', href: '/' },
-          { label: 'Case Studies', href: '/case-studies' },
-          { label: client },
+          { label: locale === 'zh' ? '首页' : 'Home', href: language?.href ?? '/' },
+          { label: copy?.cases ?? 'Case Studies', href: `${language?.href ?? '/'}case-studies/` },
+          { label: locale ? title : client },
         ]}
       />
     </div>
@@ -73,10 +115,10 @@ const pageTitle = title.length > 40 ? title : `${client}: ${title}`;
     <header class="mb-16 text-center">
       <div class="mb-6 flex justify-center gap-3">
         <span class="rounded-full bg-[var(--bg-secondary)] border border-[var(--border)] px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-          Client: {client}
+          {illustrative ? copy?.casePage.example : client}
         </span>
         <span class="rounded-full bg-[var(--bg-secondary)] border border-[var(--border)] px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-          Industry: {industry}
+          {industry}
         </span>
       </div>
 
@@ -87,6 +129,11 @@ const pageTitle = title.length > 40 ? title : `${client}: ${title}`;
       <p class="mx-auto mt-6 max-w-2xl text-lg text-[var(--text-secondary)] md:text-xl">
         {description}
       </p>
+      {illustrative && (
+        <p class="mx-auto mt-4 max-w-2xl text-sm text-[var(--text-secondary)]">
+          {copy?.casePage.disclosure}
+        </p>
+      )}
     </header>
 
     <!-- Key Results Highlight -->
@@ -145,10 +192,10 @@ const pageTitle = title.length > 40 ? title : `${client}: ${title}`;
     )}
 
     <!-- Main Content -->
-    <div class="prose prose-lg mx-auto prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-[var(--text-primary)] prose-a:text-[var(--color-primary-600)] dark:prose-a:text-[var(--color-primary-400)] hover:prose-a:text-[var(--color-primary-700)] dark:hover:prose-a:text-[var(--color-primary-300)] prose-img:rounded-xl prose-img:border prose-img:border-[var(--border)]">
+    <div class="prose prose-lg mx-auto dark:prose-invert prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-[var(--text-primary)] prose-a:text-[var(--color-primary-600)] dark:prose-a:text-[var(--color-primary-400)] hover:prose-a:text-[var(--color-primary-700)] dark:hover:prose-a:text-[var(--color-primary-300)] prose-img:rounded-xl prose-img:border prose-img:border-[var(--border)]">
       <slot />
     </div>
   </article>
 
-  <Footer slot="footer" />
+  {locale ? <SiteFooter slot="footer" locale={locale} /> : <Footer slot="footer" />}
 </BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '../components/marketing/SiteHeader.astro';
+import SiteFooter from '../components/marketing/SiteFooter.astro';
+import { homeLocales, type HomeLocale } from '../i18n/home';
+import '../styles/home.css';
+
+interface Props {
+  locale: HomeLocale;
+  path: 'about/' | 'contact/' | 'case-studies/';
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { locale, path, title, description, noindex = false } = Astro.props;
+const language = homeLocales[locale];
+const other = homeLocales[locale === 'en' ? 'zh' : 'en'];
+const alternateLocales = Object.values(homeLocales).map(({ href, hreflang }) => ({
+  href: `${href}${path}`,
+  hreflang,
+}));
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  siteName="CiteVra"
+  appendSiteName={false}
+  image={locale === 'zh' ? '/citevra-social-zh.png' : '/citevra-social.png'}
+  lang={language.lang}
+  noindex={noindex}
+  localized={false}
+  alternateLocales={alternateLocales}
+>
+  <slot name="head" slot="head" />
+  <SiteHeader slot="header" locale={locale} languageHref={`${other.href}${path}`} />
+  <slot />
+  <SiteFooter slot="footer" locale={locale} />
+</BaseLayout>

@@ -5,6 +5,7 @@ import DarkModeToggle from '../ui/DarkModeToggle.tsx';
 import LanguagePicker from '../ui/LanguagePicker.astro';
 import { demoUrl, homeCopy, homeLocales, type HomeLocale } from '../../i18n/home';
 import { blogCopy } from '../../i18n/blog';
+import { siteCopy } from '../../i18n/site';
 
 interface Props {
   locale: HomeLocale;
@@ -28,13 +29,36 @@ const languageOptions = (
   href: lang === locale ? Astro.url.pathname : (languageHref ?? homeLocales[lang].href),
 }));
 
+const labels = siteCopy[locale];
 const links = [
-  { href: `${homeHref}#platform`, title: copy.platform },
-  { href: `${homeHref}#faq`, title: copy.faq },
-  { href: `${language.href}pricing/`, title: copy.pricing },
+  { href: `${language.href}about/`, title: labels.about },
+  { href: `${language.href}contact/`, title: labels.contact },
 ];
 
 const groups = [
+  {
+    label: copy.product,
+    links: [
+      {
+        href: `${homeHref}#platform`,
+        title: copy.platform,
+        description: labels.featuresDescription,
+        icon: 'm12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z',
+      },
+      {
+        href: `${language.href}pricing/`,
+        title: copy.pricing,
+        description: labels.pricingDescription,
+        icon: 'M12 2v20m5-16H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+      },
+      {
+        href: `${language.href}case-studies/`,
+        title: labels.cases,
+        description: labels.casesDescription,
+        icon: 'M3 7h18v13H3zm5 0V4h8v3M3 12h18',
+      },
+    ],
+  },
   {
     label: copy.resources,
     links: [
