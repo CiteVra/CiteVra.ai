@@ -203,3 +203,31 @@ const channels = [
 
   <SiteFooter slot="footer" locale={locale} />
 </BaseLayout>
+
+<style is:global>
+  @media (max-width: 600px) {
+    @font-face {
+      font-family: 'Inter Home';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: optional;
+      src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+    }
+
+    html[lang='en'] body {
+      --font-sans: 'Inter Home', system-ui, -apple-system, sans-serif;
+    }
+
+    html[lang='en'] .citevra-home :is(.workflow, .outreach, .faq) {
+      content-visibility: auto;
+    }
+
+    html[lang='en'] .citevra-home .workflow {
+      contain-intrinsic-block-size: auto 650px;
+    }
+
+    html[lang='en'] .citevra-home :is(.outreach, .faq) {
+      contain-intrinsic-block-size: auto 550px;
+    }
+  }
+</style>
