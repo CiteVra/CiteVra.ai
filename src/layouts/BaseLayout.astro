@@ -47,14 +47,15 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://citevra.ai
 const currentUrl = canonicalUrl ?? new URL(Astro.url.pathname, siteUrl).toString();
 const ogImageUrl = new URL(image, siteUrl).toString();
 const fullTitle = appendSiteName ? `${title} | ${siteName}` : title;
-const alternateLocales =
-  Astro.props.alternateLocales ??
-  (localized
-    ? getAlternateLocales(Astro.url.pathname).map(({ lang, href }) => ({
-        hreflang: lang === 'en' ? 'en-US' : 'es-ES',
-        href,
-      }))
-    : []);
+const alternateLocales = noindex
+  ? []
+  : (Astro.props.alternateLocales ??
+    (localized
+      ? getAlternateLocales(Astro.url.pathname).map(({ lang, href }) => ({
+          hreflang: lang === 'en' ? 'en-US' : 'es-ES',
+          href,
+        }))
+      : []));
 const defaultAlternate = alternateLocales.find(({ hreflang }) => hreflang.startsWith('en'));
 const ogLocale = lang === 'zh-Hans' ? 'zh_CN' : lang === 'es' ? 'es_ES' : 'en_US';
 const skipLink = lang === 'zh-Hans' ? '跳至主要内容' : t('skipToContent');

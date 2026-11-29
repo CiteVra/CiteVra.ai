@@ -33,7 +33,7 @@ const siteUrl = Astro.site?.toString() ?? 'https://astro-seo-theme.vercel.app';
 
   <Header slot="header" />
 
-  <main class="mx-auto max-w-7xl px-6 py-20 md:py-32">
+  <div class="mx-auto max-w-7xl px-6 py-20 md:py-32">
     <div class="grid gap-16 lg:grid-cols-2 lg:gap-24">
       <!-- Contact Info (Left) -->
       <div>
@@ -95,7 +95,7 @@ const siteUrl = Astro.site?.toString() ?? 'https://astro-seo-theme.vercel.app';
         <ContactForm />
       </div>
     </div>
-  </main>
+  </div>
 
   <Footer slot="footer" />
 </BaseLayout>

@@ -17,7 +17,7 @@ const { title, description, caseStudies, basePath = '/case-studies/' } = Astro.p
 <BaseLayout title={title} description={description}>
   <Header slot="header" />
 
-  <main class="mx-auto max-w-7xl px-6 py-20 md:py-32">
+  <div class="mx-auto max-w-7xl px-6 py-20 md:py-32">
     <header class="mx-auto max-w-3xl text-center md:mb-24">
       <h1 class="font-display text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
         {title}
@@ -85,7 +85,7 @@ const { title, description, caseStudies, basePath = '/case-studies/' } = Astro.p
         </a>
       ))}
     </div>
-  </main>
+  </div>
 
   <Footer slot="footer" />
 </BaseLayout>
