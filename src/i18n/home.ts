@@ -34,7 +34,7 @@ export const homeCopy = {
     heroLabel: 'AI VISIBILITY · GEO PLATFORM',
     headline: ['Win AI visibility', 'at the source.'],
     heroMessage:
-      'See what AI engines cite. In one click, CiteVra can draft and publish a community post or prepare an article and submit it to relevant publishers on your behalf.',
+      'Track your brand’s visibility in AI search and see which sources AI answers cite. CiteVra automatically drafts and arranges community posts, or writes articles and handles outreach and submissions to industry publications on your behalf.',
     platformKicker: 'THE PLATFORM',
     platformTitle: ['From AI answers', 'to source-level action.'],
     platformDescription:
@@ -53,19 +53,19 @@ export const homeCopy = {
       {
         title: 'Publish, then measure.',
         description:
-          'Choose an opportunity. CiteVra handles drafting and publishing or submission, then tracks changes in brand mentions and citations.',
+          'Choose a source to work with. CiteVra handles drafting and arranges community posting or media outreach, then tracks changes in brand mentions and citations.',
       },
     ],
-    publishingLink: 'Explore one-click publishing',
-    outreachTitle: ['One-click publishing', 'and media outreach.'],
+    publishingLink: 'Explore community posting and media outreach',
+    outreachTitle: ['Community posting', 'and media outreach.'],
     outreachKicker: 'FROM CITATION TO PUBLICATION',
     outreachDescription:
-      'Choose a community or publication that already informs AI answers in your category. One click starts the workflow, and CiteVra handles the rest.',
+      'Choose a source that AI answers already cite. CiteVra prepares the content and arranges the next steps. Publication timing depends on when the request is picked up and on the channel’s review process.',
     channels: {
       community: {
-        title: 'Generate and publish community posts',
+        title: 'Draft and arrange community posts',
         description:
-          'Choose a relevant community and topic. CiteVra automatically writes a discussion post and publishes it to the selected community on your behalf.',
+          'Choose a community and topic. CiteVra automatically drafts the discussion post and arranges publication on your behalf. The post goes live after someone takes on the request and any required community review is complete.',
       },
       editorial: {
         title: 'Generate articles and submit them to media',
@@ -88,12 +88,12 @@ export const homeCopy = {
       {
         question: 'Do I have to write, post, or pitch the content myself?',
         answer:
-          'Choose a community post or media submission and start it with one click. CiteVra drafts the content and publishes the post or contacts the publisher and submits the article on your behalf.',
+          'Choose a community or publication. CiteVra automatically drafts the content and arranges the posting or contacts the publication and submits the article for you. Posting takes time, and editors decide if and when to run an article.',
       },
       {
         question: 'How does CiteVra compare with Profound, Peec AI, and OtterlyAI?',
         answer:
-          'Profound combines AI search insights with marketing agents. Peec AI emphasizes visibility, rankings, and sentiment. OtterlyAI pairs AI search monitoring with prompt research and content audits. CiteVra connects citation tracking to one-click publishing and outreach. When you find a relevant source, CiteVra can draft and publish a community post or write an article, contact relevant industry media, and submit it for you. Publishers decide what to run, and AI engines decide what to cite.',
+          'Profound combines AI search insights with marketing agents. Peec AI emphasizes visibility, rankings, and sentiment. OtterlyAI pairs AI search monitoring with prompt research and content audits. CiteVra connects citation tracking to automated community posting and media outreach. It drafts posts and arranges publication, or writes articles and handles editorial outreach and submissions on your behalf. Publishers decide what to run, and AI engines decide what to cite.',
       },
       {
         question: 'Which AI engines can I track?',
@@ -145,11 +145,11 @@ export const homeCopy = {
     heroLabel: 'AI 可见度监测 · GEO 优化',
     headline: ['让你的品牌', '出现在 AI 回答里'],
     heroMessage:
-      '查清 AI 引用了哪些来源。选好渠道，点一下，CiteVra 就能自动写好并发布社区帖子，或代你写稿、联系媒体并投稿。',
+      '监测品牌在 AI 搜索中的可见度，找出回答引用的来源。选好渠道后，CiteVra 会自动写好帖子并安排在社区发布，也能代你写稿、联系行业媒体并投稿。',
     platformKicker: '产品功能',
     platformTitle: ['先弄清 AI 引用了什么，', '再决定从哪里做起'],
     platformDescription:
-      '从客户常问的问题入手，查清回答参考了哪些来源。选好渠道后，用 CiteVra 一键发帖或投稿，再看品牌曝光有没有变化。',
+      '从客户常问的问题入手，查清回答参考了哪些来源。选好渠道后，把写帖、安排发帖或联系媒体投稿交给 CiteVra，再看品牌曝光有没有变化。',
     steps: [
       {
         title: '看品牌有没有被提到',
@@ -162,20 +162,21 @@ export const homeCopy = {
           '找出 AI 经常引用的社区讨论、媒体报道和评测网站，看看竞争对手在哪些地方已经有了曝光。',
       },
       {
-        title: '一键发帖或投稿',
+        title: '安排发帖或投稿',
         description:
-          '选定发布机会后，CiteVra 代你写好并发出社区帖子，或把稿件投给相关媒体。之后还能继续追踪品牌提及和引用的变化。',
+          '选定发布机会后，CiteVra 自动写好社区帖子并安排发布，或代你联系媒体并投稿。之后还能继续追踪品牌提及和引用的变化。',
       },
     ],
-    publishingLink: '了解一键发帖与投稿',
-    outreachTitle: ['社区发帖、媒体投稿，', '都能一键发起'],
+    publishingLink: '了解社区发帖与媒体投稿',
+    outreachTitle: ['社区发帖、媒体投稿，', '都可以交给 CiteVra'],
     outreachKicker: '从发现到发布',
     outreachDescription:
-      '从 AI 常引用的社区和媒体里选好目标，一键发起。写帖、发帖、联系媒体和投稿，都可以交给 CiteVra。',
+      '从 AI 常引用的社区和媒体里选好目标，CiteVra 会自动准备内容并安排后续。内容上线的时间取决于接单进度和渠道审核。',
     channels: {
       community: {
-        title: '自动生成并发布社区帖子',
-        description: '选好社区和话题，CiteVra 会自动写好讨论帖，代你发到对应社区。',
+        title: '自动写帖并安排发布',
+        description:
+          '选好社区和话题，CiteVra 会自动写好讨论帖并安排代发。有人接单处理后，帖子按社区规则发布。',
       },
       editorial: {
         title: '自动写稿并向媒体投稿',
@@ -197,12 +198,12 @@ export const homeCopy = {
       {
         question: '发帖和投稿需要我自己操作吗？',
         answer:
-          '选好渠道后，一键就可以发起。社区帖子由CiteVra 写好并代发，媒体稿件也由CiteVra 生成，并代你联系媒体、提交稿件。',
+          '选好渠道后，CiteVra 会自动写好帖子并安排代发，或代你写稿、联系媒体并投稿。社区发帖需要等人接单处理，媒体稿件何时刊发由编辑决定。',
       },
       {
         question: 'CiteVra 和 Profound、Peec AI、OtterlyAI 有什么区别？',
         answer:
-          'Profound 把 AI 搜索分析和营销智能体放在同一个平台。Peec AI 侧重看品牌出现得多不多、排在哪、评价如何。OtterlyAI 提供 AI 搜索监测、提问研究和内容诊断。用 CiteVra 查到 AI 常引用的来源后，可以直接选渠道，一键让平台写好并代发社区帖子，或代你写稿、联系行业媒体并投稿。媒体决定是否刊发，AI 平台决定是否引用。',
+          'Profound 把 AI 搜索分析和营销智能体放在同一个平台。Peec AI 侧重看品牌出现得多不多、排在哪、评价如何。OtterlyAI 提供 AI 搜索监测、提问研究和内容诊断。用 CiteVra 查到 AI 常引用的来源后，可以把写帖和安排发布交给平台，也可以让它代你写稿、联系行业媒体并投稿。媒体决定是否刊发，AI 平台决定是否引用。',
       },
       {
         question: 'CiteVra 支持监测哪些 AI 平台？',

@@ -5,7 +5,8 @@ export const siteCopy = {
     contact: 'Contact',
     cases: 'Case Studies',
     rss: 'RSS Feed',
-    featuresDescription: 'Track AI visibility, trace citations, and publish content.',
+    featuresDescription:
+      'Track AI visibility, trace citations, and automate community posting and media outreach.',
     pricingDescription: 'See the latest pricing information.',
     casesDescription: 'Explore how brands use CiteVra.',
     aboutPage: {
@@ -61,7 +62,7 @@ export const siteCopy = {
     contact: '联系我们',
     cases: '案例',
     rss: 'RSS 订阅',
-    featuresDescription: '监测品牌可见度、追踪引用，一键发帖或投稿。',
+    featuresDescription: '监测品牌可见度、追踪引用，自动安排社区发帖和媒体投稿。',
     pricingDescription: '查看最新定价信息。',
     casesDescription: '了解品牌如何使用 CiteVra。',
     aboutPage: {

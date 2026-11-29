@@ -19,9 +19,9 @@ Take a question about guest comments. If an answer says every reviewer needs an 
 
 ## Give the next person something they can use
 
-Say a design community keeps showing up in answers about clients approving the wrong revision. The team supplies its own review checklist, including how it names files, assigns final approval, and ties that approval to a particular version. After the team chooses a community, it can start the job in CiteVra with one click. CiteVra turns the checklist into a discussion post and publishes it on the team’s behalf. The post identifies the team’s affiliation and gives readers a checklist they can use with their own tools.
+Say a design community keeps showing up in answers about clients approving the wrong revision. The team supplies its own review checklist, including how it names files, assigns final approval, and ties that approval to a particular version. After the team chooses a community, CiteVra turns the checklist into a discussion post and arranges publication. The post goes live once someone takes on the request and any required community review is complete. The post identifies the team’s affiliation and gives readers a checklist they can use with their own tools.
 
-An industry publication might want a fuller walkthrough. The team can supply examples it has permission to share, such as a sample version history with customer details removed. With one click, CiteVra drafts the article, contacts the relevant publication, and submits it. The editor decides whether to run it. Google’s guidance for AI search emphasizes making content accessible and useful to readers. [Google’s AI search guidance](https://developers.google.com/search/docs/appearance/ai-features)
+An industry publication might want a fuller walkthrough. The team can supply examples it has permission to share, such as a sample version history with customer details removed. CiteVra drafts the article, contacts the relevant publication, and submits it on the team’s behalf. The editor decides whether to run it. Google’s guidance for AI search emphasizes making content accessible and useful to readers. [Google’s AI search guidance](https://developers.google.com/search/docs/appearance/ai-features)
 
 ## Ask the same questions again
 
