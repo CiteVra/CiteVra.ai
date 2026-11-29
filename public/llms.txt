@@ -1,17 +1,27 @@
-# Astro SEO Theme
+# CiteVra
 
-> The ultimate open-source Astro theme for B2B/SaaS marketing websites with advanced SEO, GEO & AEO optimization.
+> CiteVra is an AI visibility and generative engine optimization (GEO) platform for monitoring how brands are mentioned and cited in AI answers.
+>
+> CiteVra 提供 AI 可见度监测和生成式引擎优化（GEO），帮助品牌了解 AI 回答中的提及和引用。
 
-## About
-Astro SEO Theme is an open-source website template built with Astro, Tailwind CSS, and React. It is specifically designed to provide perfect Lighthouse scores, Semantic HTML, and Generative Engine Optimization (GEO) out of the box.
+CiteVra tracks brand visibility and identifies the sources AI engines cite. With one click, it can draft and publish a community post or prepare an article, contact relevant publishers, and submit it for publication on the user’s behalf.
 
-## Key Technical Features
-- Built on Astro 5.0 and Tailwind CSS v4.
-- Generates 100/100 Lighthouse SEO and Accessibility scores.
-- Implements comprehensive Schema.org JSON-LD structured data.
-- Includes a fully responsive, CSS-only megamenu and zero-JS mobile navigation.
-- Native multi-language (i18n) support with automatic `hreflang` tag generation.
+Supported platforms include ChatGPT, Gemini, Claude, Perplexity, Exa, Brave, Parallel, Google AI Overviews, Google AI Mode, DeepSeek, and Qwen.
 
-## Resources
-- [GitHub Repository](https://github.com/druedaro/astro-seo-theme)
-- [Live Demo](https://astro-seo-theme.vercel.app)
+## English
+
+- [CiteVra Blog](https://citevra.ai/blog/)
+- [Product overview](https://citevra.ai/#platform)
+  - [One-click publishing and media outreach](https://citevra.ai/#outreach)
+- [Interactive citation explorer](https://citevra.ai/#preview)
+- [Frequently asked questions](https://citevra.ai/#faq)
+
+## 简体中文
+
+用 CiteVra 可以查看品牌有没有出现在 AI 回答里，找出 AI 常引用的来源。选好渠道后，一键就能让CiteVra 自动写好并发布社区帖子，或代你写稿、联系行业媒体并投稿。
+
+- [CiteVra 博客](https://citevra.ai/zh/blog/)
+- [产品功能](https://citevra.ai/zh/#platform)
+  - [一键发帖与投稿](https://citevra.ai/zh/#outreach)
+- [查看引用分析演示](https://citevra.ai/zh/#preview)
+- [常见问题](https://citevra.ai/zh/#faq)

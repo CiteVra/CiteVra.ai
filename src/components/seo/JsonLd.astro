@@ -20,10 +20,12 @@ export interface WebSiteData {
   url: string;
   description?: string;
   searchUrl?: string;
+  inLanguage?: string;
 }
 
 export interface BlogPostingData {
   headline: string;
+  inLanguage?: string;
   description: string;
   url: string;
   datePublished: string;
@@ -64,6 +66,7 @@ export interface FAQItem {
 
 export interface FAQPageData {
   items: FAQItem[];
+  inLanguage?: string;
 }
 
 type SchemaType = 'WebSite' | 'BlogPosting' | 'Organization' | 'Person' | 'FAQPage';
@@ -86,6 +89,7 @@ function buildSchema(type: SchemaType, data: any): Record<string, unknown> {
         url: d.url,
       };
       if (d.description) schema.description = d.description;
+      if (d.inLanguage) schema.inLanguage = d.inLanguage;
       if (d.searchUrl) {
         schema.potentialAction = {
           '@type': 'SearchAction',
@@ -114,6 +118,7 @@ function buildSchema(type: SchemaType, data: any): Record<string, unknown> {
           ...(d.author.url && { url: d.author.url }),
         },
       };
+      if (d.inLanguage) schema.inLanguage = d.inLanguage;
       if (d.dateModified) schema.dateModified = d.dateModified;
       if (d.image) schema.image = d.image;
       if (d.publisher) {
@@ -163,6 +168,7 @@ function buildSchema(type: SchemaType, data: any): Record<string, unknown> {
       return {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
+        ...(d.inLanguage && { inLanguage: d.inLanguage }),
         mainEntity: d.items.map((item) => ({
           '@type': 'Question',
           name: item.question,

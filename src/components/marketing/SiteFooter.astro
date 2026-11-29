@@ -1,0 +1,31 @@
+---
+import Brand from './Brand.astro';
+import { homeCopy, homeLocales, type HomeLocale } from '../../i18n/home';
+import { blogCopy } from '../../i18n/blog';
+interface Props {
+  locale: HomeLocale;
+  homePage?: boolean;
+}
+
+const { locale, homePage = false } = Astro.props;
+const copy = homeCopy[locale];
+const language = homeLocales[locale];
+const homeHref = homePage ? '' : language.href;
+const navLinks = [
+  { href: `${homeHref}#platform`, label: copy.product },
+  { href: `${homeHref}#faq`, label: copy.faq },
+  { href: blogCopy[locale].href, label: blogCopy[locale].nav },
+];
+---
+
+<footer class="site-footer">
+  <div class="home-shell footer-inner">
+    <Brand href={language.href} label={copy.home} />
+    <p>{copy.footer}</p>
+    <nav aria-label={copy.footerNav}>
+      {navLinks.map(({ href, label }) => (
+        <a href={href}>{label}</a>
+      ))}
+    </nav>
+  </div>
+</footer>

@@ -17,6 +17,10 @@ interface Props {
   author?: string;
   lang?: string;
   appendSiteName?: boolean;
+  siteName?: string;
+  localized?: boolean;
+  rssHref?: string;
+  alternateLocales?: { hreflang: string; href: string }[];
 }
 
 const detectedLang = getLangFromUrl(Astro.url);
@@ -27,21 +31,33 @@ const {
   image = '/og-default.png',
   canonicalUrl,
   ogType = 'website',
-  noindex = false,
+  noindex = true,
   publishedTime,
   modifiedTime,
   author,
   lang = detectedLang,
   appendSiteName = true,
+  siteName = 'Astro SEO Theme',
+  localized = true,
+  rssHref = localized ? '/rss.xml' : undefined,
 } = Astro.props;
 
 const t = useTranslations(detectedLang);
-const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://astro-seo-theme.vercel.app';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://citevra.ai';
 const currentUrl = canonicalUrl ?? new URL(Astro.url.pathname, siteUrl).toString();
 const ogImageUrl = new URL(image, siteUrl).toString();
-const siteName = 'Astro SEO Theme';
 const fullTitle = appendSiteName ? `${title} | ${siteName}` : title;
-const alternateLocales = getAlternateLocales(Astro.url.pathname);
+const alternateLocales =
+  Astro.props.alternateLocales ??
+  (localized
+    ? getAlternateLocales(Astro.url.pathname).map(({ lang, href }) => ({
+        hreflang: lang === 'en' ? 'en-US' : 'es-ES',
+        href,
+      }))
+    : []);
+const defaultAlternate = alternateLocales.find(({ hreflang }) => hreflang.startsWith('en'));
+const ogLocale = lang === 'zh-Hans' ? 'zh_CN' : lang === 'es' ? 'es_ES' : 'en_US';
+const skipLink = lang === 'zh-Hans' ? '跳至主要内容' : t('skipToContent');
 ---
 
 <!doctype html>
@@ -62,18 +78,16 @@ const alternateLocales = getAlternateLocales(Astro.url.pathname);
     <link rel="canonical" href={currentUrl} />
 
     <!-- Hreflang tags for i18n -->
-    {alternateLocales.map(({ lang: altLang, href }) => (
+    {alternateLocales.map(({ hreflang, href }) => (
+      <link rel="alternate" hreflang={hreflang} href={new URL(href, siteUrl).toString()} />
+    ))}
+    {defaultAlternate && (
       <link
         rel="alternate"
-        hreflang={altLang === 'en' ? 'en-US' : 'es-ES'}
-        href={new URL(href, siteUrl).toString()}
+        hreflang="x-default"
+        href={new URL(defaultAlternate.href, siteUrl).toString()}
       />
-    ))}
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={new URL(alternateLocales[0].href, siteUrl).toString()}
-    />
+    )}
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={ogType} />
@@ -82,7 +96,13 @@ const alternateLocales = getAlternateLocales(Astro.url.pathname);
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:site_name" content={siteName} />
-    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:locale" content={ogLocale} />
+    {Astro.props.alternateLocales
+      ?.map(({ hreflang }) => (hreflang === 'zh-Hans' ? 'zh_CN' : 'en_US'))
+      .filter((locale) => locale !== ogLocale)
+      .map((locale) => (
+        <meta property="og:locale:alternate" content={locale} />
+      ))}
     {publishedTime && (
       <meta property="article:published_time" content={publishedTime.toISOString()} />
     )}
@@ -100,7 +120,7 @@ const alternateLocales = getAlternateLocales(Astro.url.pathname);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- RSS Feed -->
-    <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
+    {rssHref && <link rel="alternate" type="application/rss+xml" title={siteName} href={rssHref} />}
 
     <!-- Dark Mode: Inline script to prevent FOUC -->
     <script is:inline>
@@ -123,7 +143,7 @@ const alternateLocales = getAlternateLocales(Astro.url.pathname);
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-white"
     >
-      {t('skipToContent')}
+      {skipLink}
     </a>
 
     <slot name="header" />

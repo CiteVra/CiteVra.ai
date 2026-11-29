@@ -142,6 +142,13 @@ Pages in `src/pages/` compose sections from `src/components/marketing/` and `src
 
 ### Managing Content Collections
 
+#### 发布 CiteVra 博客文章
+
+英文文章放在 `src/content/blog/en/`，中文文章放在 `src/content/blog/zh/`。两种语言都支持 `.md` 和 `.mdx`，列表分别在 `/blog/` 和 `/zh/blog/`。同一篇文章有译文时，两份文件使用相同的文件名及相对路径，站点会建立语言切换和 `hreflang` 链接。
+
+文章至少填写 `title`、`description` 和 `pubDate`。正式发布时设为 `draft: false` 或省略 `draft`，并重新构建部署站点。已发布且允许索引的文章会进入对应的博客列表、RSS 和站点地图。需要保留访问地址但不公开发现的文章可设 `noindex: true`，草稿使用 `draft: true`。
+
+
 Content is Markdown/MDX in `src/content/blog/` and `src/content/case-studies/`. Schemas are defined in `src/content.config.ts`. A case study looks like this:
 
 ```mdx

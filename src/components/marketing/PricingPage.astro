@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { demoUrl, homeCopy, homeLocales, type HomeLocale } from '../../i18n/home';
+import '../../styles/home.css';
+
+interface Props {
+  locale: HomeLocale;
+}
+
+const { locale } = Astro.props;
+const language = homeLocales[locale];
+const alternate = Object.values(homeLocales).map(({ href, hreflang }) => ({
+  href: `${href}pricing/`,
+  hreflang,
+}));
+const otherLanguage = homeLocales[locale === 'en' ? 'zh' : 'en'];
+const copy = homeCopy[locale];
+const description =
+  locale === 'zh'
+    ? 'CiteVra 的套餐和价格暂未公布。'
+    : 'CiteVra plans and prices haven’t been announced yet.';
+---
+
+<BaseLayout
+  title={copy.pricing}
+  description={description}
+  canonicalUrl={new URL(`${language.href}pricing/`, Astro.site).href}
+  image={locale === 'zh' ? '/citevra-social-zh.png' : '/citevra-social.png'}
+  siteName="CiteVra"
+  lang={language.lang}
+  localized={false}
+  alternateLocales={alternate}
+>
+  <SiteHeader slot="header" locale={locale} languageHref={`${otherLanguage.href}pricing/`} />
+  <section class="citevra-home home-shell pricing-page" aria-labelledby="pricing-title">
+    <h1 id="pricing-title">{copy.pricing}</h1>
+    <p>{description}</p>
+    <a href={demoUrl} class="home-button button-primary">
+      {copy.demo} <span aria-hidden="true">↗</span>
+    </a>
+  </section>
+  <SiteFooter slot="footer" locale={locale} />
+</BaseLayout>

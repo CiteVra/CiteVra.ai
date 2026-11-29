@@ -1,0 +1,10 @@
+---
+import BlogList from '../../../layouts/BlogList.astro';
+import { blogCopy } from '../../../i18n/blog';
+import { getBlogPosts } from '../../../lib/blog';
+
+const { title, description } = blogCopy.zh;
+const posts = await getBlogPosts('zh');
+---
+
+<BlogList title={title} description={description} posts={posts} locale="zh" />

@@ -3,36 +3,83 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import SiteHeader from '../components/marketing/SiteHeader.astro';
+import SiteFooter from '../components/marketing/SiteFooter.astro';
+import { blogCopy } from '../i18n/blog';
+import type { HomeLocale } from '../i18n/home';
+import { blogPostPath, getBlogPosts } from '../lib/blog';
+import '../styles/home.css';
 
 interface Props {
   title: string;
   description: string;
   posts: CollectionEntry<'blog'>[];
   basePath?: string;
+  locale?: HomeLocale;
 }
 
-const { title, description, posts, basePath = '/blog/' } = Astro.props;
+const { title, description, posts, basePath = '/blog/', locale } = Astro.props;
+const copy = locale ? blogCopy[locale] : undefined;
+const otherLocale = locale === 'en' ? 'zh' : 'en';
+const otherCopy = locale ? blogCopy[otherLocale] : undefined;
+const listedPosts = copy ? posts.filter((post) => !post.data.noindex) : posts;
+const hasTranslatedList =
+  copy &&
+  listedPosts.length &&
+  (await getBlogPosts(otherLocale)).some((post) => !post.data.noindex);
 
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
+const dateFormatter = new Intl.DateTimeFormat(copy?.lang ?? 'es', {
+  timeZone: 'UTC',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
 ---
 
-<BaseLayout title={title} description={description}>
-  <Header slot="header" />
+<BaseLayout
+  title={title}
+  description={description}
+  image={locale === 'zh' ? '/citevra-social-zh.png' : '/citevra-social.png'}
+  canonicalUrl={copy ? new URL(copy.href, Astro.site).href : undefined}
+  lang={copy?.lang}
+  siteName={copy ? 'CiteVra' : undefined}
+  appendSiteName={!copy}
+  noindex={!listedPosts.length || !copy}
+  localized={!copy}
+  alternateLocales={hasTranslatedList ? Object.values(blogCopy) : []}
+  rssHref={copy?.feedPath}
+>
+  {locale ? (
+    <SiteHeader slot="header" locale={locale} languageHref={otherCopy?.href} />
+  ) : (
+    <Header slot="header" />
+  )}
 
-  <main class="mx-auto max-w-7xl px-6 py-20 md:py-32">
+  <section
+    class:list={['mx-auto max-w-7xl px-6 py-20 md:py-32', { 'citevra-home blog-page': copy }]}
+    aria-labelledby="blog-title"
+  >
     <header class="mx-auto max-w-2xl text-center md:mb-20">
-      <h1 class="font-display text-4xl font-extrabold tracking-tight text-[var(--text-primary)] md:text-5xl lg:text-6xl">
+      <h1
+        id="blog-title"
+        class="font-display text-4xl font-extrabold tracking-tight text-[var(--text-primary)] md:text-5xl lg:text-6xl"
+      >
         {title}
       </h1>
       <p class="mt-6 text-lg text-[var(--text-secondary)] md:text-xl">{description}</p>
+      {copy && (
+        <a class="home-button button-secondary mt-6" href={copy.feedPath}>
+          {copy.rss}
+        </a>
+      )}
     </header>
 
+    {copy && listedPosts.length === 0 && (
+      <p class="mt-8 text-center text-[var(--home-muted)]">{copy.empty}</p>
+    )}
+
     <div class="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
-      {posts.map((post) => (
+      {listedPosts.map((post) => (
         <article class="group relative flex flex-col items-start justify-between rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-6 shadow-sm transition-all hover:shadow-md hover:border-[var(--border-hover)]">
           <div class="mb-4 flex flex-wrap items-center gap-2 text-xs">
             <time
@@ -52,7 +99,13 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
 
           <div class="group relative">
             <h2 class="mt-3 text-xl font-semibold leading-6 text-[var(--text-primary)] group-hover:text-[var(--text-secondary)]">
-              <a href={`${basePath}${post.id.replace(/^(en|es)\//, '')}`}>
+              <a
+                href={
+                  locale
+                    ? blogPostPath(locale, post)
+                    : `${basePath}${post.id.replace(/^(en|es)\//, '')}`
+                }
+              >
                 <span class="absolute inset-0"></span>
                 {post.data.title}
               </a>
@@ -61,19 +114,10 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
               {post.data.description}
             </p>
           </div>
-
-          <div class="relative mt-8 flex items-center gap-x-4">
-            <div class="text-sm leading-6">
-              <p class="font-semibold text-[var(--text-primary)]">
-                <span class="absolute inset-0"></span>
-                {post.data.author}
-              </p>
-            </div>
-          </div>
         </article>
       ))}
     </div>
-  </main>
+  </section>
 
-  <Footer slot="footer" />
+  {locale ? <SiteFooter slot="footer" locale={locale} /> : <Footer slot="footer" />}
 </BaseLayout>

@@ -1,0 +1,134 @@
+---
+import type { homeCopy } from '../../i18n/home';
+
+interface Props {
+  copy: (typeof homeCopy)['en']['preview'];
+}
+
+const { copy } = Astro.props;
+const engines = [
+  {
+    id: 'chatgpt',
+    name: 'ChatGPT',
+    count: '18',
+    rows: [
+      ['R', 'reddit.com', 'community', '8'],
+      ['G', 'g2.com', 'reviews', '6'],
+      ['T', 'techradar.com', 'editorial', '4'],
+    ],
+  },
+  {
+    id: 'gemini',
+    name: 'Gemini',
+    count: '15',
+    rows: [
+      ['T', 'techradar.com', 'editorial', '7'],
+      ['R', 'reddit.com', 'community', '5'],
+      ['C', 'capterra.com', 'reviews', '3'],
+    ],
+  },
+  {
+    id: 'perplexity',
+    name: 'Perplexity',
+    count: '22',
+    rows: [
+      ['R', 'reddit.com', 'community', '10'],
+      ['Z', 'zapier.com', 'editorial', '7'],
+      ['G', 'g2.com', 'reviews', '5'],
+    ],
+  },
+  {
+    id: 'google',
+    name: 'Google AI Mode',
+    count: '19',
+    rows: [
+      ['C', 'capterra.com', 'reviews', '8'],
+      ['T', 'techradar.com', 'editorial', '6'],
+      ['R', 'reddit.com', 'community', '5'],
+    ],
+  },
+] as const;
+---
+
+<section class="preview-stage" id="preview" tabindex="-1" aria-label={copy.label}>
+  <div class="stage-top">
+    <span>
+      <i></i> {copy.explorer}
+    </span>
+    <span>{copy.preview}</span>
+  </div>
+  <div class="preview-window">
+    <div class="window-top">
+      <div>
+        <p class="eyebrow">{copy.tracked}</p>
+        <h2>{copy.prompt}</h2>
+      </div>
+      <span class="window-mark" aria-hidden="true">
+        ↗
+      </span>
+    </div>
+    <fieldset>
+      <legend class="sr-only">{copy.engines}</legend>
+      <div class="engine-selector">
+        {engines.map(({ id, name }, index) => (
+          <label>
+            <input
+              type="radio"
+              name="preview-engine"
+              value={id}
+              checked={index === 0}
+              class="sr-only"
+            />
+            <span>{name}</span>
+          </label>
+        ))}
+      </div>
+      {engines.map(({ id, count, rows }) => (
+        <div class="engine-results" data-engine={id}>
+          <div class="result-header">
+            <span>{copy.sources}</span>
+            <span>{copy.citations(count)}</span>
+          </div>
+          <ul>
+            {rows.map(([initial, domain, type, citations]) => (
+              <li>
+                <span
+                  class:list={[
+                    'source-mark',
+                    { community: type === 'community', reviews: type === 'reviews' },
+                  ]}
+                  aria-hidden="true"
+                >
+                  {initial}
+                </span>
+                <span class="source-name">
+                  <b>{domain}</b>
+                  <small>{copy.types[type]}</small>
+                </span>
+                <span class="citation-count">
+                  <span class="sr-only">{copy.citations(citations)}</span>
+                  <span aria-hidden="true">{citations}</span>
+                </span>
+                {type !== 'reviews' ? (
+                  <a class="source-action" href={`#${type}`}>
+                    {copy.actions[type]} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <span class="source-action unavailable">
+                    <span class="sr-only">{copy.noAction}</span>
+                    <span aria-hidden="true">—</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </fieldset>
+  </div>
+  <div class="stage-bottom">
+    <span>
+      <i></i> {copy.sample}
+    </span>
+  </div>
+</section>

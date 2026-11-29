@@ -1,15 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import BlogList from '../../layouts/BlogList.astro';
+import { blogCopy } from '../../i18n/blog';
+import { getBlogPosts } from '../../lib/blog';
 
-// Get all non-draft posts, sorted by date descending
-const posts = (await getCollection('blog'))
-  .filter((post) => !post.data.draft && post.id.startsWith('en/'))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const { title, description } = blogCopy.en;
+const posts = await getBlogPosts('en');
 ---
 
-<BlogList
-  title="Our Blog"
-  description="Thoughts, insights, and strategies on B2B SaaS, technical SEO, and building high-performance marketing websites."
-  posts={posts}
-/>
+<BlogList title={title} description={description} posts={posts} locale="en" />

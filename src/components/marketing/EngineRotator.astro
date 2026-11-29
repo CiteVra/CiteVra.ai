@@ -1,0 +1,113 @@
+---
+import { aiEngines } from '../../lib/ai-engines';
+---
+
+<engine-rotator class="engine-rotator">
+  <span class="sr-only">{aiEngines.map(({ name }) => name).join(', ')}</span>
+  <span class="engine-window" aria-hidden="true">
+    {aiEngines.map(({ name, logo }, index) => (
+      <span class="engine-row" data-active={index === 0 ? '' : undefined}>
+        <img src={`/logos/ai-engines/${logo}`} width="22" height="22" alt="" decoding="async" />
+        {name}
+      </span>
+    ))}
+  </span>
+</engine-rotator>
+
+<script>
+  class EngineRotator extends HTMLElement {
+    private listeners?: AbortController;
+
+    connectedCallback() {
+      const rows = Array.from(this.querySelectorAll<HTMLElement>('.engine-row'));
+      if (rows.length < 2) return;
+
+      const controller = new AbortController();
+      this.listeners = controller;
+      const { signal } = controller;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let index = Math.max(
+        0,
+        rows.findIndex((row) => row.hasAttribute('data-active'))
+      );
+      let timer: number | undefined;
+      let transition: Animation[] = [];
+
+      function advance() {
+        transition.forEach((animation) => animation.cancel());
+        const previous = rows[index];
+        index = (index + 1) % rows.length;
+        const current = rows[index];
+        previous.removeAttribute('data-active');
+        current.setAttribute('data-active', '');
+        const duration = { duration: 340, easing: 'cubic-bezier(.22,.75,.25,1)' };
+        transition = [
+          previous.animate(
+            [
+              { visibility: 'visible', transform: 'translateY(0)' },
+              { visibility: 'visible', transform: 'translateY(-100%)' },
+            ],
+            duration
+          ),
+          current.animate(
+            [{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }],
+            duration
+          ),
+        ];
+      }
+
+      function updatePlayback() {
+        window.clearInterval(timer);
+        if (reducedMotion.matches) {
+          transition.forEach((animation) => animation.cancel());
+        } else if (!document.hidden) {
+          timer = window.setInterval(advance, 2400);
+        }
+      }
+
+      reducedMotion.addEventListener('change', updatePlayback, { signal });
+      document.addEventListener('visibilitychange', updatePlayback, { signal });
+      signal.addEventListener('abort', () => {
+        window.clearInterval(timer);
+        transition.forEach((animation) => animation.cancel());
+      });
+      updatePlayback();
+    }
+
+    disconnectedCallback() {
+      this.listeners?.abort();
+    }
+  }
+
+  if (!customElements.get('engine-rotator')) customElements.define('engine-rotator', EngineRotator);
+</script>
+
+<style>
+  .engine-rotator {
+    display: inline-block;
+    vertical-align: bottom;
+    line-height: inherit;
+  }
+  .engine-window {
+    display: grid;
+    overflow: hidden;
+  }
+  .engine-row {
+    display: flex;
+    grid-area: 1 / 1;
+    align-items: center;
+    min-block-size: 1lh;
+    gap: 0.36em;
+    white-space: nowrap;
+    visibility: hidden;
+  }
+  .engine-row[data-active] {
+    visibility: visible;
+  }
+  .engine-row img {
+    flex: 0 0 1em;
+    width: 1em;
+    height: 1em;
+    object-fit: contain;
+  }
+</style>

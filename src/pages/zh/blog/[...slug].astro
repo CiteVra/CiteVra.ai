@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import BlogPost from '../../../layouts/BlogPost.astro';
+import { getBlogPaths } from '../../../lib/blog';
+
+export function getStaticPaths() {
+  return getBlogPaths('zh');
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BlogPost post={post} locale="zh">
+  <Content />
+</BlogPost>

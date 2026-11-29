@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../seo/JsonLd.astro';
+import CitationPreview from './CitationPreview.astro';
+import EngineRotator from './EngineRotator.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { blogCopy } from '../../i18n/blog';
+import { demoUrl, homeCopy, homeLocales, type HomeLocale } from '../../i18n/home';
+import '../../styles/home.css';
+
+interface Props {
+  locale: HomeLocale;
+}
+
+const { locale } = Astro.props;
+const copy = homeCopy[locale];
+const language = homeLocales[locale];
+const alternate = Object.values(homeLocales);
+const pageUrl = new URL(language.href, Astro.site).href;
+const logo = new URL('/favicon.svg', Astro.site).href;
+const stepIcons = [
+  'M3 17h18M5 13l5-5 4 3 5-6',
+  'M10.5 14.5l-2 2a3 3 0 1 1-4.2-4.2l4-4a3 3 0 0 1 4.2 0m-1 7.4a3 3 0 0 0 4.2 0l4-4a3 3 0 0 0-4.2-4.2l-2 2m-4 5 5-5',
+  'M5 18L19 4m-9 0h9v9M5 9v9h9',
+];
+const channels = [
+  { id: 'community', icon: 'M4 5h16v11H8l-4 4V5m4 4h8m-8 3h5', ...copy.channels.community },
+  { id: 'editorial', icon: 'M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h8', ...copy.channels.editorial },
+];
+---
+
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  image={locale === 'zh' ? '/citevra-social-zh.png' : '/citevra-social.png'}
+  canonicalUrl={pageUrl}
+  appendSiteName={false}
+  noindex={false}
+  siteName="CiteVra"
+  lang={language.lang}
+  localized={false}
+  alternateLocales={alternate}
+  rssHref={blogCopy[locale].feedPath}
+>
+  <Fragment slot="head">
+    <JsonLd
+      type="WebSite"
+      data={{
+        name: 'CiteVra',
+        url: pageUrl,
+        description: copy.description,
+        inLanguage: language.lang,
+      }}
+    />
+    <JsonLd
+      type="Organization"
+      data={{ name: 'CiteVra', url: new URL('/', Astro.site).href, logo }}
+    />
+    <JsonLd type="FAQPage" data={{ items: copy.faqs, inLanguage: language.lang }} />
+  </Fragment>
+
+  <SiteHeader slot="header" locale={locale} homePage />
+
+  <div class="citevra-home">
+    <section class="hero home-shell" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-label">
+          <i></i>
+          {copy.heroLabel}
+        </p>
+        <h1 id="home-title">
+          {copy.headline[0]}
+          <br />
+          <em>{copy.headline[1]}</em>
+        </h1>
+        <p class="hero-slogan">
+          {copy.slogan} <EngineRotator />
+        </p>
+        <p class="hero-message">{copy.heroMessage}</p>
+        <div class="hero-actions">
+          <a class="home-button button-primary" href={demoUrl}>
+            {copy.demo} <span aria-hidden="true">↗</span>
+          </a>
+          <a class="home-button button-secondary" href="#platform">
+            {copy.howItWorks} <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+      <CitationPreview copy={copy.preview} />
+    </section>
+
+    <section id="platform" tabindex="-1" aria-labelledby="platform-title">
+      <div class="workflow home-shell">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow section-kicker">{copy.platformKicker}</p>
+            <h2 id="platform-title">
+              {copy.platformTitle[0]}
+              <br />
+              {copy.platformTitle[1]}
+            </h2>
+          </div>
+          <p>{copy.platformDescription}</p>
+        </div>
+        <div class="step-grid">
+          {copy.steps.map(({ title, description }, index) => (
+            <article class="step">
+              <span class="step-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d={stepIcons[index]} />
+                </svg>
+              </span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              {index === 2 && (
+                <a class="feature-link" href="#outreach">
+                  {copy.publishingLink} <span aria-hidden="true">↓</span>
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <section class="outreach" id="outreach" tabindex="-1" aria-labelledby="outreach-title">
+        <div class="home-shell">
+          <div class="section-intro">
+            <div>
+              <p class="eyebrow section-kicker">{copy.outreachKicker}</p>
+              <h3 id="outreach-title">
+                {copy.outreachTitle[0]}
+                <br />
+                {copy.outreachTitle[1]}
+              </h3>
+            </div>
+            <p>{copy.outreachDescription}</p>
+          </div>
+          <div class="channel-grid">
+            {channels.map(({ id, icon, title, description }) => (
+              <article class="channel" id={id} tabindex="-1">
+                <span class="step-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d={icon} />
+                  </svg>
+                </span>
+                <h4>{title}</h4>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <div class="home-shell">
+      <section class="faq" id="faq" tabindex="-1" aria-labelledby="faq-title">
+        <div>
+          <h2 id="faq-title">{copy.faqTitle}</h2>
+        </div>
+        <div class="faq-items">
+          {copy.faqs.map(({ question, answer }) => (
+            <details>
+              <summary>
+                {question}
+                <span aria-hidden="true"></span>
+              </summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <h2 id="closing-title">
+          {copy.closing[0]}
+          <br />
+          {copy.closing[1]}
+        </h2>
+        <a class="home-button button-dark" href={demoUrl}>
+          {copy.demo} <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </div>
+  </div>
+
+  <SiteFooter slot="footer" locale={locale} homePage />
+</BaseLayout>

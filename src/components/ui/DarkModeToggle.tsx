@@ -9,7 +9,13 @@ import { useState, useEffect } from 'react';
  * - Smooth icon transition (sun/moon)
  * - No FOUC (initial state set by inline script in BaseLayout)
  */
-export default function DarkModeToggle() {
+export default function DarkModeToggle({
+  lightLabel = 'Switch to light mode',
+  darkLabel = 'Switch to dark mode',
+}: {
+  lightLabel?: string;
+  darkLabel?: string;
+}) {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
@@ -27,13 +33,14 @@ export default function DarkModeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)]"
+      aria-label={isDark ? lightLabel : darkLabel}
+      className="theme-toggle relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)]"
     >
       {/* Sun icon */}
       <svg
+        aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
-        className={`h-5 w-5 transition-all duration-300 ${
+        className={`h-5 w-5 transition-all duration-300 motion-reduce:transition-none ${
           isDark ? 'scale-0 rotate-90 opacity-0' : 'scale-100 rotate-0 opacity-100'
         } absolute`}
         fill="none"
@@ -49,8 +56,9 @@ export default function DarkModeToggle() {
       </svg>
       {/* Moon icon */}
       <svg
+        aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
-        className={`h-5 w-5 transition-all duration-300 ${
+        className={`h-5 w-5 transition-all duration-300 motion-reduce:transition-none ${
           isDark ? 'scale-100 rotate-0 opacity-100' : 'scale-0 -rotate-90 opacity-0'
         } absolute`}
         fill="none"
