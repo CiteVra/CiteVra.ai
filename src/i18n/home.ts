@@ -103,7 +103,7 @@ export const homeCopy = {
       },
     ],
     closing: ['Find your next', 'citation opportunity.'],
-    footer: 'AI visibility & generative engine optimization',
+    footer: 'AI visibility & Generative Engine Optimization',
     preview: {
       label: 'Interactive product preview',
       explorer: 'CITATION EXPLORER',
