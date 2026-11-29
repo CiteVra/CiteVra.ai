@@ -1,0 +1,61 @@
+---
+import type { MarkdownHeading } from 'astro';
+import type { HomeLocale } from '../../i18n/home';
+import '../../styles/article.css';
+
+interface Props {
+  locale?: HomeLocale;
+  headings?: MarkdownHeading[];
+  proseClass: string;
+  backHref?: string;
+  backLabel?: string;
+}
+
+const { locale, headings = [], proseClass, backHref, backLabel } = Astro.props;
+const sections = locale ? headings.filter(({ depth }) => depth === 2 || depth === 3) : [];
+const contentsLabel = locale === 'zh' ? '本文目录' : 'On this page';
+---
+
+<div class:list={['reading-layout', { 'has-contents': sections.length > 0 }]}>
+  {sections.length > 0 && (
+    <aside class="reading-contents">
+      {[false, true].map((compact) => {
+        const Contents = compact ? 'details' : 'div';
+        return (
+          <nav
+            aria-label={contentsLabel}
+            class:list={[
+              'reading-index',
+              compact ? 'reading-index-mobile' : 'reading-index-desktop',
+            ]}
+          >
+            <Contents>
+              {compact ? <summary>{contentsLabel}</summary> : <p>{contentsLabel}</p>}
+              <ul>
+                {sections.map(({ depth, slug, text }) => (
+                  <li class:list={{ 'reading-subsection': depth === 3 }}>
+                    <a href={`#${encodeURIComponent(slug)}`}>{text}</a>
+                  </li>
+                ))}
+              </ul>
+            </Contents>
+          </nav>
+        );
+      })}
+    </aside>
+  )}
+
+  <div class:list={{ 'reading-column': locale }}>
+    <div class:list={[proseClass, { 'reading-prose': locale }]}>
+      <slot />
+    </div>
+
+    {locale && backHref && backLabel && (
+      <div class="reading-footer">
+        <a href={backHref}>
+          <span aria-hidden="true">←</span> {backLabel}
+        </a>
+      </div>
+    )}
+  </div>
+</div>

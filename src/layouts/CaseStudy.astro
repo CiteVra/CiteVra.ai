@@ -1,8 +1,10 @@
 ---
+import type { MarkdownHeading } from 'astro';
 import { getEntry, type CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import ArticleReading from '../components/marketing/ArticleReading.astro';
 import SiteHeader from '../components/marketing/SiteHeader.astro';
 import SiteFooter from '../components/marketing/SiteFooter.astro';
 import { homeLocales, type HomeLocale } from '../i18n/home';
@@ -16,9 +18,10 @@ import { Image } from 'astro:assets';
 interface Props {
   caseStudy: CollectionEntry<'case-studies'>;
   locale?: HomeLocale;
+  headings?: MarkdownHeading[];
 }
 
-const { caseStudy, locale } = Astro.props;
+const { caseStudy, locale, headings } = Astro.props;
 const {
   title,
   description,
@@ -53,6 +56,10 @@ const alternateLocales =
 const socialImage =
   heroImage?.src ?? (locale === 'zh' ? '/citevra-social-zh.png' : '/citevra-social.png');
 const siteName = locale ? 'CiteVra' : 'Astro SEO Theme';
+const dateFormatter = new Intl.DateTimeFormat(language?.lang ?? 'es', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
 
 // Keep SEO title within recommended 60 chars
 const pageTitle = locale || title.length > 40 ? title : `${client}: ${title}`;
@@ -98,9 +105,13 @@ const pageTitle = locale || title.length > 40 ? title : `${client}: ${title}`;
     <Header slot="header" />
   )}
 
-  <article class="mx-auto max-w-5xl px-6 py-12 md:py-20">
+  <article
+    class={
+      locale ? 'reading-article citevra-home blog-page' : 'mx-auto max-w-5xl px-6 py-12 md:py-20'
+    }
+  >
     <!-- Breadcrumbs -->
-    <div class="mb-10 flex justify-center md:mb-16">
+    <div class={locale ? 'reading-breadcrumb' : 'mb-10 flex justify-center md:mb-16'}>
       <Breadcrumbs
         label={locale === 'zh' ? '面包屑导航' : undefined}
         items={[
@@ -112,25 +123,65 @@ const pageTitle = locale || title.length > 40 ? title : `${client}: ${title}`;
     </div>
 
     <!-- Header Section -->
-    <header class="mb-16 text-center">
-      <div class="mb-6 flex justify-center gap-3">
-        <span class="rounded-full bg-[var(--bg-secondary)] border border-[var(--border)] px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+    <header class={locale ? 'reading-hero' : 'mb-16 text-center'}>
+      <div class={locale ? 'reading-topics' : 'mb-6 flex justify-center gap-3'}>
+        <span
+          class={
+            locale
+              ? undefined
+              : 'rounded-full bg-[var(--bg-secondary)] border border-[var(--border)] px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-[var(--text-secondary)]'
+          }
+        >
           {illustrative ? copy?.casePage.example : client}
         </span>
-        <span class="rounded-full bg-[var(--bg-secondary)] border border-[var(--border)] px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+        <span
+          class={
+            locale
+              ? undefined
+              : 'rounded-full bg-[var(--bg-secondary)] border border-[var(--border)] px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-[var(--text-secondary)]'
+          }
+        >
           {industry}
         </span>
       </div>
 
-      <h1 class="mx-auto max-w-4xl font-display text-4xl font-extrabold tracking-tight text-[var(--text-primary)] md:text-5xl lg:text-6xl">
+      <h1
+        class={
+          locale
+            ? undefined
+            : 'mx-auto max-w-4xl font-display text-4xl font-extrabold tracking-tight text-[var(--text-primary)] md:text-5xl lg:text-6xl'
+        }
+      >
         {title}
       </h1>
 
-      <p class="mx-auto mt-6 max-w-2xl text-lg text-[var(--text-secondary)] md:text-xl">
+      <p
+        class={
+          locale
+            ? 'reading-deck'
+            : 'mx-auto mt-6 max-w-2xl text-lg text-[var(--text-secondary)] md:text-xl'
+        }
+      >
         {description}
       </p>
+      {locale && (
+        <div class="reading-meta">
+          <strong>CiteVra</strong>
+          <time datetime={pubDate.toISOString()}>{dateFormatter.format(pubDate)}</time>
+          {updatedDate && (
+            <span>
+              {locale === 'zh' ? '更新于' : 'Updated'}{' '}
+              <time datetime={updatedDate.toISOString()}>{dateFormatter.format(updatedDate)}</time>
+            </span>
+          )}
+        </div>
+      )}
       {illustrative && (
-        <p class="mx-auto mt-4 max-w-2xl text-sm text-[var(--text-secondary)]">
+        <p
+          class={
+            locale ? 'reading-note' : 'mx-auto mt-4 max-w-2xl text-sm text-[var(--text-secondary)]'
+          }
+        >
           {copy?.casePage.disclosure}
         </p>
       )}
@@ -192,9 +243,15 @@ const pageTitle = locale || title.length > 40 ? title : `${client}: ${title}`;
     )}
 
     <!-- Main Content -->
-    <div class="prose prose-lg mx-auto dark:prose-invert prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-[var(--text-primary)] prose-a:text-[var(--color-primary-600)] dark:prose-a:text-[var(--color-primary-400)] hover:prose-a:text-[var(--color-primary-700)] dark:hover:prose-a:text-[var(--color-primary-300)] prose-img:rounded-xl prose-img:border prose-img:border-[var(--border)]">
+    <ArticleReading
+      locale={locale}
+      headings={headings}
+      backHref={language && `${language.href}case-studies/`}
+      backLabel={locale === 'zh' ? '返回案例' : 'Back to case studies'}
+      proseClass="prose prose-lg mx-auto dark:prose-invert prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-[var(--text-primary)] prose-a:text-[var(--color-primary-600)] dark:prose-a:text-[var(--color-primary-400)] hover:prose-a:text-[var(--color-primary-700)] dark:hover:prose-a:text-[var(--color-primary-300)] prose-img:rounded-xl prose-img:border prose-img:border-[var(--border)]"
+    >
       <slot />
-    </div>
+    </ArticleReading>
   </article>
 
   {locale ? <SiteFooter slot="footer" locale={locale} /> : <Footer slot="footer" />}

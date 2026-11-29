@@ -8,9 +8,9 @@ export function getStaticPaths() {
 }
 
 const { caseStudy } = Astro.props;
-const { Content } = await render(caseStudy);
+const { Content, headings } = await render(caseStudy);
 ---
 
-<CaseStudy caseStudy={caseStudy} locale="zh">
+<CaseStudy caseStudy={caseStudy} locale="zh" headings={headings}>
   <Content />
 </CaseStudy>
