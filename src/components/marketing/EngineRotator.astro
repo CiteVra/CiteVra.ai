@@ -7,7 +7,14 @@ import { aiEngines } from '../../lib/ai-engines';
   <span class="engine-window" aria-hidden="true">
     {aiEngines.map(({ name, logo }, index) => (
       <span class="engine-row" data-active={index === 0 ? '' : undefined}>
-        <img src={`/logos/ai-engines/${logo}`} width="22" height="22" alt="" decoding="async" />
+        <img
+          src={index === 0 ? `/logos/ai-engines/${logo}` : undefined}
+          data-src={index === 0 ? undefined : `/logos/ai-engines/${logo}`}
+          width="22"
+          height="22"
+          alt=""
+          decoding="async"
+        />
         {name}
       </span>
     ))}
@@ -33,13 +40,24 @@ import { aiEngines } from '../../lib/ai-engines';
       let timer: number | undefined;
       let transition: Animation[] = [];
 
+      function loadNextLogo() {
+        if (reducedMotion.matches || document.hidden) return;
+        const img = rows[(index + 1) % rows.length].querySelector('img[data-src]');
+        if (img instanceof HTMLImageElement && img.dataset.src) {
+          img.src = img.dataset.src;
+          img.removeAttribute('data-src');
+        }
+      }
+
       function advance() {
         transition.forEach((animation) => animation.cancel());
+        loadNextLogo();
         const previous = rows[index];
         index = (index + 1) % rows.length;
         const current = rows[index];
         previous.removeAttribute('data-active');
         current.setAttribute('data-active', '');
+        loadNextLogo();
         const duration = { duration: 340, easing: 'cubic-bezier(.22,.75,.25,1)' };
         transition = [
           previous.animate(
@@ -61,10 +79,12 @@ import { aiEngines } from '../../lib/ai-engines';
         if (reducedMotion.matches) {
           transition.forEach((animation) => animation.cancel());
         } else if (!document.hidden) {
+          if (document.readyState === 'complete') loadNextLogo();
           timer = window.setInterval(advance, 2400);
         }
       }
 
+      window.addEventListener('load', loadNextLogo, { once: true, signal });
       reducedMotion.addEventListener('change', updatePlayback, { signal });
       document.addEventListener('visibilitychange', updatePlayback, { signal });
       signal.addEventListener('abort', () => {

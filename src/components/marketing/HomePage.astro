@@ -1,4 +1,5 @@
 ---
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import JsonLd from '../seo/JsonLd.astro';
 import CitationPreview from './CitationPreview.astro';
@@ -45,6 +46,7 @@ const channels = [
   rssHref={blogCopy[locale].feedPath}
 >
   <Fragment slot="head">
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin="anonymous" />
     <JsonLd
       type="WebSite"
       data={{
