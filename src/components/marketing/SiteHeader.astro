@@ -15,6 +15,7 @@ interface Props {
 const { locale, homePage = false, languageHref } = Astro.props;
 const copy = homeCopy[locale];
 const language = homeLocales[locale];
+const homeHref = homePage ? '' : language.href;
 
 const languageOptions = (
   [
@@ -27,34 +28,13 @@ const languageOptions = (
   href: lang === locale ? Astro.url.pathname : (languageHref ?? homeLocales[lang].href),
 }));
 
-const homeLinks = homePage
-  ? [
-      { href: '#platform', title: copy.platform },
-      { href: '#faq', title: copy.faq },
-      { href: `${language.href}pricing/`, title: copy.pricing },
-    ]
-  : [];
-
-const productGroup = {
-  label: copy.product,
-  links: [
-    {
-      href: `${language.href}#platform`,
-      title: copy.platform,
-      description: copy.featuresDescription,
-      icon: 'm12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z',
-    },
-    {
-      href: `${language.href}pricing/`,
-      title: copy.pricing,
-      description: copy.pricingDescription,
-      icon: 'M12 2v20m5-16H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
-    },
-  ],
-};
+const links = [
+  { href: `${homeHref}#platform`, title: copy.platform },
+  { href: `${homeHref}#faq`, title: copy.faq },
+  { href: `${language.href}pricing/`, title: copy.pricing },
+];
 
 const groups = [
-  ...(homePage ? [] : [productGroup]),
   {
     label: copy.resources,
     links: [
@@ -73,7 +53,7 @@ const groups = [
   <div class="home-shell header-inner">
     <Brand href={language.href} label={copy.home} />
     <nav class="desktop-nav" aria-label={copy.nav}>
-      <SiteNavGroups links={homeLinks} groups={groups} />
+      <SiteNavGroups links={links} groups={groups} />
     </nav>
     <div class="header-actions">
       <LanguagePicker label={copy.languagePicker} currentLang={locale} options={languageOptions} />
@@ -98,7 +78,7 @@ const groups = [
           </svg>
         </summary>
         <nav aria-label={copy.mobileNav}>
-          <SiteNavGroups links={homeLinks} groups={groups} />
+          <SiteNavGroups links={links} groups={groups} />
           <a class="mobile-demo" href={demoUrl}>
             {copy.demo}
           </a>
