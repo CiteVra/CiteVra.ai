@@ -1,8 +1,7 @@
 ---
 /**
  * ContactForm.astro
- * Native HTML form styled with Tailwind.
- * Ready for Web3Forms or Formspree. Just add your access key.
+ * Site contact form backed by Web3Forms.
  */
 
 import type { HomeLocale } from '../../i18n/home';
@@ -25,6 +24,7 @@ const legacyLabels = {
 const copy = locale ? siteCopy[locale].contactPage : undefined;
 const labels = copy?.fields ?? legacyLabels;
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+const submitInPlace = Boolean(accessKey && copy);
 ---
 
 {!accessKey && (
@@ -32,9 +32,21 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
     {copy?.unavailable ?? 'El formulario de contacto no está disponible en este momento.'}
   </p>
 )}
-<form action={accessKey ? 'https://api.web3forms.com/submit' : undefined} method="POST">
+{submitInPlace && (
+  <noscript>
+    <p class="mb-6 text-sm text-[var(--text-secondary)]">{copy?.requiresJavaScript}</p>
+  </noscript>
+)}
+<form
+  action={accessKey ? 'https://api.web3forms.com/submit' : undefined}
+  method="POST"
+  data-contact-form={submitInPlace ? '' : undefined}
+  data-sending={submitInPlace ? copy?.sending : undefined}
+  data-success={submitInPlace ? copy?.success : undefined}
+  data-failure={submitInPlace ? copy?.failure : undefined}
+>
   {accessKey && <input type="hidden" name="access_key" value={accessKey} />}
-  <fieldset disabled={!accessKey} class="space-y-6 disabled:opacity-60">
+  <fieldset disabled={!accessKey || submitInPlace} class="space-y-6 disabled:opacity-60">
     <!-- Honey pot to prevent spam -->
     <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
 
@@ -101,4 +113,55 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
       {labels.submit}
     </button>
   </fieldset>
+  {submitInPlace && (
+    <p
+      role="status"
+      aria-atomic="true"
+      data-contact-feedback
+      class="text-sm font-medium text-[var(--text-secondary)] not-empty:mt-4 data-[state=success]:text-green-700 data-[state=failure]:text-red-700 dark:data-[state=success]:text-green-300 dark:data-[state=failure]:text-red-300"
+    ></p>
+  )}
 </form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-contact-form]');
+  const fields = form?.querySelector('fieldset');
+  const feedback = form?.querySelector<HTMLElement>('[data-contact-feedback]');
+
+  if (form && fields && feedback) {
+    const showStatus = (state: 'sending' | 'success' | 'failure') => {
+      feedback.dataset.state = state;
+      feedback.textContent = form.dataset[state] ?? '';
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (fields.disabled) return;
+
+      const body = new FormData(form);
+      fields.disabled = true;
+      showStatus('sending');
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body,
+          signal: AbortSignal.timeout(20_000),
+        });
+        if (!response.ok || (await response.json()).success !== true) {
+          showStatus('failure');
+          return;
+        }
+        form.reset();
+        showStatus('success');
+      } catch {
+        showStatus('failure');
+      } finally {
+        fields.disabled = false;
+      }
+    });
+
+    fields.disabled = false;
+  }
+</script>

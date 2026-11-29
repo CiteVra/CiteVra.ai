@@ -35,6 +35,10 @@ export const siteCopy = {
         'Tell us which brand you’re working on, where you want to improve visibility, or what you’d like to know about CiteVra.',
       formHeading: 'Send us a message',
       unavailable: 'The contact form is currently unavailable.',
+      sending: 'Sending your message…',
+      success: 'Thanks, your message has been sent.',
+      failure: 'We couldn’t confirm that your message was sent. Please try again in a moment.',
+      requiresJavaScript: 'Enable JavaScript to use this form.',
       fields: {
         firstName: 'First name',
         lastName: 'Last name',
@@ -85,6 +89,10 @@ export const siteCopy = {
       intro: '可以和我们说说你负责的品牌、想改善的 AI 搜索场景，或者你对 CiteVra 有哪些疑问。',
       formHeading: '给我们留言',
       unavailable: '联系表单暂未开放。',
+      sending: '正在发送留言…',
+      success: '留言已发送，谢谢！',
+      failure: '暂时无法确认留言是否发送成功，请稍后重试。',
+      requiresJavaScript: '请启用 JavaScript 后再填写留言。',
       fields: {
         firstName: '名',
         lastName: '姓',
