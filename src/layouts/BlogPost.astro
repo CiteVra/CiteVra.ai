@@ -93,6 +93,7 @@ const socialImage =
         dateModified: updatedDate?.toISOString(),
         image: new URL(socialImage, siteUrl).href,
         author: {
+          type: author ? 'Person' : 'Organization',
           name: authorName,
         },
         publisher: {

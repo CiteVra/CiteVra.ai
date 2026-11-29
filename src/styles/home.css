@@ -148,6 +148,10 @@ body:has(.citevra-home) {
 .nav-group {
   position: relative;
 }
+.header-inner nav .nav-direct-link {
+  font-weight: 650;
+  white-space: nowrap;
+}
 .nav-group > summary,
 .mobile-nav > summary {
   display: flex;
@@ -860,7 +864,8 @@ a.source-action:hover {
     border: 0;
     box-shadow: none;
   }
-  .mobile-nav .mobile-demo {
+  .mobile-nav .mobile-demo,
+  .mobile-nav .nav-direct-link {
     padding-inline: 11px;
   }
 }

@@ -32,6 +32,7 @@ export interface BlogPostingData {
   dateModified?: string;
   image?: string;
   author: {
+    type?: 'Person' | 'Organization';
     name: string;
     url?: string;
   };
@@ -113,7 +114,7 @@ function buildSchema(type: SchemaType, data: any): Record<string, unknown> {
         url: d.url,
         datePublished: d.datePublished,
         author: {
-          '@type': 'Person',
+          '@type': d.author.type ?? 'Person',
           name: d.author.name,
           ...(d.author.url && { url: d.author.url }),
         },

@@ -1,13 +1,20 @@
 ---
 interface Props {
+  links: { href: string; title: string }[];
   groups: {
     label: string;
     links: { href: string; title: string; description: string; icon: string }[];
   }[];
 }
 
-const { groups } = Astro.props;
+const { links, groups } = Astro.props;
 ---
+
+{links.map(({ href, title }) => (
+  <a class="nav-direct-link" href={href}>
+    {title}
+  </a>
+))}
 
 {groups.map(({ label, links }) => (
   <details class="nav-group">

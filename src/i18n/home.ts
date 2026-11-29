@@ -93,6 +93,11 @@ export const homeCopy = {
           'Choose a community post or media submission and start it with one click. CiteVra drafts the content and publishes the post or contacts the publisher and submits the article on your behalf.',
       },
       {
+        question: 'How does CiteVra compare with Profound, Peec AI, and OtterlyAI?',
+        answer:
+          'Profound combines AI search insights with marketing agents. Peec AI emphasizes visibility, rankings, and sentiment. OtterlyAI pairs AI search monitoring with prompt research and content audits. CiteVra connects citation tracking to one-click publishing and outreach. When you find a relevant source, CiteVra can draft and publish a community post or write an article, contact relevant industry media, and submit it for you. Publishers decide what to run, and AI engines decide what to cite.',
+      },
+      {
         question: 'Which AI engines can I track?',
         answer: `CiteVra tracks brand visibility and citations across ${new Intl.ListFormat('en').format(aiEngines.map(({ name }) => name))}.`,
       },
@@ -197,6 +202,11 @@ export const homeCopy = {
         question: '发帖和投稿需要我自己操作吗？',
         answer:
           '选好渠道后，一键就可以发起。社区帖子由CiteVra 写好并代发，媒体稿件也由CiteVra 生成，并代你联系媒体、提交稿件。',
+      },
+      {
+        question: 'CiteVra 和 Profound、Peec AI、OtterlyAI 有什么区别？',
+        answer:
+          'Profound 把 AI 搜索分析和营销智能体放在同一个平台。Peec AI 侧重看品牌出现得多不多、排在哪、评价如何。OtterlyAI 提供 AI 搜索监测、提问研究和内容诊断。用 CiteVra 查到 AI 常引用的来源后，可以直接选渠道，一键让平台写好并代发社区帖子，或代你写稿、联系行业媒体并投稿。媒体决定是否刊发，AI 平台决定是否引用。',
       },
       {
         question: 'CiteVra 支持监测哪些 AI 平台？',
